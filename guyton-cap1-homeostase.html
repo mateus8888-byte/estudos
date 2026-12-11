@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Guyton Cap. 1 · Cena 1: Homeostase (protótipo)</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#171a24;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#app{height:100vh;height:100dvh;max-width:1100px;margin:0 auto;padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;overflow:hidden}
+header{flex:0 0 auto;display:flex;align-items:center;gap:8px;font-size:13px;min-height:26px}
+header h1{font-size:14px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .prog{flex:0 0 90px;height:8px;background:#333a4e;border-radius:6px;overflow:hidden}
+header .prog i{display:block;height:100%;width:0;background:#ffd23f;transition:width .3s}
+header .cnt{font-variant-numeric:tabular-nums;opacity:.85;font-size:12px}
+.stage{flex:1 1 0;min-height:0;display:grid;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:"slide slide slide slide" "bubble bubble bubble bubble" "prof s1 s2 s3"}
+.screen{grid-area:slide;background:#232b3f;border:4px solid #8d6e4a;border-radius:10px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:0}
+.screen svg.slide{display:block;width:100%;height:auto;aspect-ratio:400/250}
+.screen .anim{animation:sl .45s ease-out}
+@keyframes sl{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.bubble{grid-area:bubble;position:relative;align-self:center;background:#fff;color:#14161d;border:3px solid var(--c,#999);border-radius:14px;padding:8px 12px;min-height:72px;font-size:clamp(14px,min(4.3vw,2.4dvh),20px);line-height:1.3;display:flex;flex-direction:column;justify-content:center}
+.bubble .who{font-weight:800;color:var(--c);font-size:.8em;text-transform:uppercase;letter-spacing:.03em}
+.bubble .note{font-style:italic;color:#666;font-size:.82em}
+.bubble .tail{position:absolute;width:16px;height:16px;background:#fff;border:3px solid var(--c);transform:rotate(45deg)}
+.bubble .tail.up{top:-10px;border-color:var(--c) transparent transparent var(--c)}
+.bubble .tail.down{bottom:-10px;border-color:transparent var(--c) var(--c) transparent}
+.tile{position:relative;border-radius:12px;padding:4px 2px 3px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;background:var(--bg);border:3px solid transparent;opacity:.72;transition:opacity .2s,transform .2s}
+.tile.speaking{opacity:1;border-color:var(--c);transform:translateY(-3px) scale(1.03);box-shadow:0 0 0 3px rgba(255,255,255,.15),0 4px 14px rgba(0,0,0,.4)}
+.tile svg.head{height:clamp(58px,13.5dvh,130px);width:auto;max-width:100%;display:block}
+.tile .nm{font-size:12px;font-weight:800;line-height:1.1;text-align:center;color:var(--c);filter:brightness(1.25)}
+.tile .rl{font-size:10px;opacity:.85;line-height:1.1;text-align:center;white-space:nowrap}
+#t-prof{grid-area:prof}#t-leo{grid-area:s1}#t-rafa{grid-area:s2}#t-marina{grid-area:s3}
+.info{display:none;grid-area:info;background:#232b3f;border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.5}
+.info b{color:#ffd23f}
+.cola{position:absolute;right:2px;bottom:26px;width:38%;display:none;pointer-events:none}
+.cola.peek,.cola.caught,.cola.torn{display:block}
+.stamp{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-12deg);border:3px solid #ff3b3b;color:#ff3b3b;background:rgba(255,255,255,.9);font-weight:900;font-size:clamp(10px,2.6vw,17px);padding:1px 6px;border-radius:6px;display:none;white-space:nowrap;animation:pop .35s}
+.stamp.on{display:block}
+@keyframes pop{from{transform:translate(-50%,-50%) rotate(-12deg) scale(2.2);opacity:0}to{transform:translate(-50%,-50%) rotate(-12deg) scale(1);opacity:1}}
+.mouthTalk{animation:tk .28s infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes tk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.panel{flex:0 0 auto;background:#272d3d;border-radius:12px;padding:7px;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;gap:6px;align-items:stretch}
+button{font:inherit;color:#fff;background:#3a4260;border:0;border-radius:10px;padding:0 12px;min-height:42px;font-size:15px;cursor:pointer;touch-action:manipulation}
+button:active{filter:brightness(1.25)}
+button.main{flex:1;background:#2fa84f;font-weight:800;font-size:17px}
+button.ico{width:44px;padding:0;font-size:18px}
+button.on{background:#ffd23f;color:#222}
+#astat{font-size:11.5px;opacity:.85;min-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.choice{display:flex;flex-direction:column;gap:5px}
+.choice .q{font-size:13.5px;font-weight:700;color:#ffd23f;line-height:1.25}
+.choice .opts{display:grid;grid-template-columns:1fr;gap:5px}
+.choice button.opt{background:#3b4a7a;min-height:38px;text-align:left;font-size:14.5px;line-height:1.15;padding:5px 10px}
+.choice button.opt.ok{background:#1f9d4d}.choice button.opt.bad{background:#b3382c}
+.choice button.opt:disabled{opacity:.95;cursor:default}
+.fb{font-weight:800;font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(10,12,20,.94);display:none;align-items:center;justify-content:center;padding:14px;z-index:10}
+.ov.on{display:flex}
+.card{background:#232b3f;border-radius:16px;padding:16px;max-width:560px;width:100%;max-height:92dvh;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.card h2{margin:0 0 6px;font-size:21px}
+.card p{margin:6px 0;font-size:14px;line-height:1.4}
+.card .big{width:100%;min-height:50px;font-size:19px;margin-top:8px;background:#2fa84f;font-weight:800}
+.card .sec{background:#3a4260;margin-top:6px;width:100%}
+.chap{display:flex;gap:8px;align-items:flex-start;background:#1b2132;border-radius:10px;padding:8px;margin:5px 0;font-size:13px}
+.chap.soon{opacity:.6}
+.chap .b{font-size:11px;padding:2px 7px;border-radius:9px;background:#555;white-space:nowrap}
+.chap.play .b{background:#2fa84f}
+.chap b{font-size:14px}
+table.mf{width:100%;border-collapse:collapse;font-size:12px}
+table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
+.cast{display:flex;gap:6px;margin:8px 0}
+.cast div{flex:1;border-radius:8px;padding:5px;font-size:11px;text-align:center;line-height:1.2}
+/* desktop / tablet landscape */
+@media (min-width:820px){
+  .stage{grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"slide slide slide prof" "bubble bubble bubble bubble" "s1 s2 s3 info"}
+  .screen svg.slide{width:auto;height:100%;max-width:100%}
+  .info{display:block}
+  .tile svg.head{height:clamp(80px,16dvh,150px)}
+  #t-prof svg.head{flex:1 1 0;min-height:0;width:100%;height:auto;max-height:none}
+  #t-prof{padding-bottom:6px}
+  .choice .opts{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:819px){ .tile .rl{display:none} .screen{max-height:31dvh} .screen svg.slide{width:auto;height:100%;max-width:100%} }
+@media (max-height:640px) and (max-width:819px){ .tile svg.head{height:clamp(46px,10dvh,80px)} .bubble{min-height:60px} }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>📖 Guyton Cap. 1 · Cena 1: Homeostase</h1>
+    <span class="cnt" id="cnt">0/0</span>
+    <div class="prog"><i id="prog"></i></div>
+    <button class="ico" id="bMap" aria-label="Mapa do capítulo" title="Mapa do capítulo" style="min-height:30px;width:36px;font-size:15px">🗺</button>
+  </header>
+  <div class="stage" id="stage">
+    <div class="screen" id="screen"></div>
+    <div class="bubble" id="bubble"><span class="who">—</span><span id="btxt"></span><i class="tail down" id="tail"></i></div>
+    <div class="tile" id="t-prof"></div>
+    <div class="tile" id="t-leo"></div>
+    <div class="tile" id="t-rafa"></div>
+    <div class="tile" id="t-marina"></div>
+    <div class="info" id="info"></div>
+  </div>
+  <div class="panel">
+    <div id="pcontent"></div>
+    <div id="astat"></div>
+  </div>
+</div>
+
+<div class="ov on" id="ovStart"><div class="card">
+  <h2>🩺 Guyton · Cap. 1 · Cena 1</h2>
+  <p><b>Homeostase</b> — uma aula-série em que você assiste, reage e escolhe. Protótipo v1 (simples de propósito).</p>
+  <div class="cast" id="cast"></div>
+  <p style="font-size:12.5px;opacity:.85">🔊 O áudio de cada fala só é baixado quando a fala é tocada (nada é pré-carregado). Se a pasta <code>audio/</code> não estiver junto do arquivo, a cena roda igual, só sem voz.</p>
+  <button class="big" id="bStart">▶ Começar a aula</button>
+  <button class="sec" id="bStartMute">Começar sem som</button>
+</div></div>
+
+<div class="ov" id="ovMap"><div class="card">
+  <h2>🗺 Mapa do Capítulo 1</h2>
+  <p style="opacity:.8">Organização funcional do corpo humano e controle do “meio interno”.</p>
+  <div id="chaps"></div>
+  <button class="sec" id="bAud">🔊 Manifesto de áudio (arquivos ./audio/*.mp3)</button>
+  <button class="sec" id="bRestart">↺ Reiniciar cena 1</button>
+  <button class="sec" id="bMapClose">Fechar</button>
+</div></div>
+
+<div class="ov" id="ovAud"><div class="card">
+  <h2>🔊 Manifesto de áudio</h2>
+  <p style="opacity:.8">Cada fala aponta para um MP3 local, baixado só quando tocada. Estado: ✔ carregado · • ainda não pedido · ✖ ausente.</p>
+  <table class="mf" id="mf"></table>
+  <button class="sec" id="bAudClose">Fechar</button>
+</div></div>
+
+<div class="ov" id="ovEnd"><div class="card">
+  <h2>🎬 Fim da Cena 1</h2>
+  <p id="endTxt"></p>
+  <div id="endChaps"></div>
+  <button class="big" id="bReplay">↺ Ver a cena de novo</button>
+  <button class="sec" id="bEndMap">🗺 Mapa do capítulo</button>
+</div></div>
+
+<script type="application/json" id="scene-data">{
+ "meta": {
+  "title": "Guyton & Hall · Cap. 1 · Organização Funcional do Corpo Humano e Controle do “Meio Interno”",
+  "version": "v1-prototipo",
+  "audio": "ElevenLabs eleven_multilingual_v2, MP3 mono 24kHz 48kbps, carregado sob demanda"
+ },
+ "characters": {
+  "prof": {
+   "name": "Profa. Helena",
+   "role": "professora",
+   "color": "#a98be0",
+   "bg": "#2b2540"
+  },
+  "leo": {
+   "name": "Leo",
+   "role": "TDAH · conecta com a vida real",
+   "color": "#ff9f1c",
+   "bg": "#3d2e18"
+  },
+  "rafa": {
+   "name": "Rafa",
+   "role": "ansioso · “cai na prova?”",
+   "color": "#ff5a52",
+   "bg": "#3d2020"
+  },
+  "marina": {
+   "name": "Marina",
+   "role": "curiosa · “por quê?”",
+   "color": "#2ec4b6",
+   "bg": "#18343a"
+  }
+ },
+ "slides": [
+  {
+   "id": 1,
+   "title": "O que é Meio Interno?"
+  },
+  {
+   "id": 2,
+   "title": "A Célula no Aquário (LEC × LIC)"
+  },
+  {
+   "id": 3,
+   "title": "Homeostase = Equilíbrio Dinâmico"
+  },
+  {
+   "id": 4,
+   "title": "Quando quebra? Doença"
+  },
+  {
+   "id": 5,
+   "title": "Resumo da Cena 1"
+  }
+ ],
+ "concepts": [
+  {
+   "n": 1,
+   "id": "homeostase",
+   "title": "Homeostase",
+   "status": "playable",
+   "desc": "Meio interno (Claude Bernard), Cannon, LEC × LIC, equilíbrio dinâmico e doença.",
+   "scenes": [
+    "homeostase-1"
+   ]
+  },
+  {
+   "n": 2,
+   "id": "compartimentos",
+   "title": "Compartimentos de fluido corporal",
+   "status": "soon",
+   "desc": "LIC / LEC, íons principais, circulação do LEC (plasma e líquido intersticial).",
+   "scenes": []
+  },
+  {
+   "n": 3,
+   "id": "transporte",
+   "title": "Transporte através de membrana",
+   "status": "soon",
+   "desc": "Difusão, transporte ativo e como a célula mantém LEC ≠ LIC.",
+   "scenes": []
+  },
+  {
+   "n": 4,
+   "id": "feedback",
+   "title": "Feedback negativo / positivo",
+   "status": "soon",
+   "desc": "Retroalimentação, ganho; pressão arterial, coagulação, parto.",
+   "scenes": []
+  },
+  {
+   "n": 5,
+   "id": "genetico",
+   "title": "Controle genético",
+   "status": "soon",
+   "desc": "DNA → RNA → proteínas/enzimas controlando as funções da célula.",
+   "scenes": []
+  }
+ ],
+ "playableScene": "homeostase-1",
+ "scenes": {
+  "homeostase-1": {
+   "title": "Cena 1 · Homeostase",
+   "initialMood": {
+    "prof": "normal",
+    "leo": "distracted",
+    "rafa": "worried",
+    "marina": "curious"
+   },
+   "beats": [
+    {
+     "id": "b01",
+     "who": "prof",
+     "text": "Bom dia, turma! Hoje é o Capítulo 1 do Guyton: o corpo humano e o ambiente interno em que as células vivem.",
+     "face": "talk",
+     "audio": "./audio/b01.mp3",
+     "react": {
+      "leo": "distracted",
+      "rafa": "worried",
+      "marina": "curious",
+      "prof": "normal"
+     },
+     "slide": 1
+    },
+    {
+     "id": "b02",
+     "who": "rafa",
+     "text": "Professora... isso cai na prova? Porque eu só quero saber o que cai.",
+     "face": "worried",
+     "audio": "./audio/b02.mp3",
+     "react": {
+      "leo": "distracted",
+      "marina": "normal"
+     },
+     "slide": 1
+    },
+    {
+     "id": "b03",
+     "who": "prof",
+     "text": "Cai, Rafa. Mas decorar sem entender dura duas semanas. Entendendo, dura a carreira inteira.",
+     "face": "talk",
+     "audio": "./audio/b03.mp3",
+     "react": {
+      "rafa": "worried"
+     },
+     "slide": 1
+    },
+    {
+     "id": "b04",
+     "who": "leo",
+     "text": "Opa, desculpa! Tava vendo uma mensagem aqui... Pode continuar, tô ouvindo. Mais ou menos.",
+     "face": "distracted",
+     "audio": "./audio/b04.mp3",
+     "react": {
+      "rafa": "worried",
+      "marina": "surprised",
+      "prof": "normal"
+     },
+     "note": "olha o celular",
+     "slide": 1,
+     "choice": {
+      "prompt": "O Leo se distraiu e o Rafa está tenso. Qual a sua reação?",
+      "options": [
+       {
+        "label": "😂 Ri junto",
+        "branch": [
+         {
+          "id": "r1a",
+          "who": "leo",
+          "text": "Hahaha, valeu por rir junto! Prometo prestar atenção. Pelo menos até o celular apitar de novo.",
+          "face": "laugh",
+          "audio": "./audio/r1a.mp3",
+          "react": {
+           "rafa": "normal",
+           "marina": "laugh",
+           "prof": "normal"
+          }
+         }
+        ]
+       },
+       {
+        "label": "🫶 Calma, Rafa: respira",
+        "branch": [
+         {
+          "id": "r1b",
+          "who": "marina",
+          "text": "Respira, Rafa. Ninguém aprende nada com o coração a mil. A gente vai passo a passo.",
+          "face": "talk",
+          "audio": "./audio/r1b.mp3",
+          "react": {
+           "rafa": "normal",
+           "leo": "normal",
+           "prof": "normal"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "b05",
+     "who": "prof",
+     "text": "O corpo tem uns cem trilhões de células. Cada uma é uma unidade viva, e todas precisam de um ambiente estável pra sobreviver.",
+     "face": "talk",
+     "audio": "./audio/b05.mp3",
+     "react": {
+      "leo": "normal",
+      "rafa": "normal",
+      "marina": "curious"
+     },
+     "slide": 1
+    },
+    {
+     "id": "b06",
+     "who": "marina",
+     "text": "Mas por quê? Por que a célula não vive simplesmente solta, direto no ar?",
+     "face": "curious",
+     "audio": "./audio/b06.mp3",
+     "react": {
+      "prof": "normal"
+     },
+     "slide": 1
+    },
+    {
+     "id": "b07",
+     "who": "prof",
+     "text": "Porque a célula é aquática! Ela vive banhada num líquido. No século dezenove, Claude Bernard chamou esse líquido de meio interno.",
+     "face": "talk",
+     "audio": "./audio/b07.mp3",
+     "react": {
+      "leo": "thinking",
+      "marina": "happy",
+      "rafa": "normal"
+     },
+     "slide": 2
+    },
+    {
+     "id": "b08",
+     "who": "leo",
+     "text": "É um peixe no aquário! Se a água fica suja, o peixe morre, mesmo sendo o melhor peixe do mundo.",
+     "face": "excited",
+     "audio": "./audio/b08.mp3",
+     "react": {
+      "marina": "laugh",
+      "prof": "happy"
+     },
+     "slide": 2
+    },
+    {
+     "id": "b09",
+     "who": "prof",
+     "text": "Isso! Esse aquário é o líquido extracelular, o LEC: o líquido que fica fora das células. Ele inclui o plasma e o líquido entre as células.",
+     "face": "talk",
+     "audio": "./audio/b09.mp3",
+     "react": {
+      "leo": "happy",
+      "marina": "happy"
+     },
+     "slide": 2
+    },
+    {
+     "id": "b10",
+     "who": "rafa",
+     "text": "Beleza... meio interno igual LEC. Anotei na cola. Já tá decorado.",
+     "face": "sneaky",
+     "audio": "./audio/b10.mp3",
+     "react": {
+      "marina": "normal",
+      "leo": "normal"
+     },
+     "cola": "peek",
+     "note": "sussurrando, escondendo a cola",
+     "slide": 2,
+     "choice": {
+      "prompt": "O Rafa está com uma colinha escondida. O que você faz?",
+      "options": [
+       {
+        "label": "👀 Olha o Rafa colando!",
+        "branch": [
+         {
+          "id": "r2a",
+          "who": "marina",
+          "text": "Ei! A gente viu, Rafa! E quem tá assistindo também viu!",
+          "face": "surprised",
+          "audio": "./audio/r2a.mp3",
+          "react": {
+           "rafa": "caught",
+           "leo": "laugh"
+          }
+         }
+        ]
+       },
+       {
+        "label": "🤯 Espera, explica de novo com analogia",
+        "branch": [
+         {
+          "id": "r2b",
+          "who": "leo",
+          "text": "Eu explico! A célula é o morador, o LEC é o corredor do prédio: a entrega chega por ali, o lixo sai por ali.",
+          "face": "excited",
+          "audio": "./audio/r2b.mp3",
+          "react": {
+           "rafa": "sneaky",
+           "marina": "happy"
+          }
+         }
+        ]
+       },
+       {
+        "label": "🤫 Finge que não viu",
+        "branch": [
+         {
+          "id": "r2c",
+          "who": "marina",
+          "text": "Eu vi também, e não vou fingir que não vi, Rafa.",
+          "face": "talk",
+          "audio": "./audio/r2c.mp3",
+          "react": {
+           "rafa": "caught",
+           "leo": "surprised"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "b11",
+     "who": "marina",
+     "text": "Rafa, isso na sua mão é cola? Só escreveu LEC igual meio interno? Sem saber o que é LEC?",
+     "face": "surprised",
+     "audio": "./audio/b11.mp3",
+     "react": {
+      "rafa": "caught",
+      "leo": "laugh",
+      "prof": "normal"
+     },
+     "cola": "caught",
+     "note": "puxa a cola da mão do Rafa",
+     "slide": 2
+    },
+    {
+     "id": "b12",
+     "who": "leo",
+     "text": "Pego no flagra! Rafa, cola sem entender é tipo decorar o número da crush sem saber o nome dela. Na hora de ligar, dá branco.",
+     "face": "laugh",
+     "audio": "./audio/b12.mp3",
+     "react": {
+      "rafa": "caught",
+      "marina": "normal"
+     },
+     "cola": "caught",
+     "slide": 2
+    },
+    {
+     "id": "b13",
+     "who": "rafa",
+     "text": "Tá bom, tá bom... Eu tenho pavor de dar branco. Sempre decoro e, na hora, esqueço tudo.",
+     "face": "caught",
+     "audio": "./audio/b13.mp3",
+     "react": {
+      "marina": "normal",
+      "leo": "normal",
+      "prof": "normal"
+     },
+     "cola": "caught",
+     "slide": 2
+    },
+    {
+     "id": "b14",
+     "who": "prof",
+     "text": "Sem bronca, Rafa. Guarda a cola. Marina e Leo, ensinem ele do jeito de vocês. Explicar também ajuda a fixar.",
+     "face": "talk",
+     "audio": "./audio/b14.mp3",
+     "react": {
+      "rafa": "worried",
+      "leo": "happy",
+      "marina": "happy"
+     },
+     "cola": "hidden",
+     "slide": 2
+    },
+    {
+     "id": "b15",
+     "who": "marina",
+     "text": "Olha, Rafa: o LEC é o líquido de fora das células. Tem muito sódio e cloreto, além de oxigênio e glicose. Dentro da célula tem mais potássio e proteínas.",
+     "face": "curious",
+     "audio": "./audio/b15.mp3",
+     "react": {
+      "rafa": "thinking",
+      "leo": "normal",
+      "prof": "normal"
+     },
+     "slide": 2
+    },
+    {
+     "id": "b16",
+     "who": "leo",
+     "text": "E importa porque a célula só funciona se a vizinhança estiver em ordem. Corredor cheio de lixo? Ninguém quer nem sair de casa pro date.",
+     "face": "excited",
+     "audio": "./audio/b16.mp3",
+     "react": {
+      "rafa": "thinking",
+      "marina": "normal"
+     },
+     "slide": 2
+    },
+    {
+     "id": "b17",
+     "who": "rafa",
+     "text": "Peraí... então o meio interno é o ambiente da célula, não o corpo todo? Isso faz mais sentido do que a cola.",
+     "face": "thinking",
+     "audio": "./audio/b17.mp3",
+     "react": {
+      "marina": "happy",
+      "leo": "happy",
+      "prof": "happy"
+     },
+     "slide": 2
+    },
+    {
+     "id": "b18",
+     "who": "prof",
+     "text": "Exato! E manter esse ambiente quase constante é a homeostase, nome dado por Walter Cannon. Não é ficar parado: é um equilíbrio dinâmico.",
+     "face": "talk",
+     "audio": "./audio/b18.mp3",
+     "react": {
+      "rafa": "happy",
+      "leo": "normal",
+      "marina": "normal"
+     },
+     "slide": 3
+    },
+    {
+     "id": "b19",
+     "who": "leo",
+     "text": "É igual relacionamento! Sempre rola uma briguinha, e o casal volta pro normal. Equilíbrio é voltar o tempo todo.",
+     "face": "excited",
+     "audio": "./audio/b19.mp3",
+     "react": {
+      "prof": "happy",
+      "marina": "laugh",
+      "rafa": "normal"
+     },
+     "slide": 3,
+     "choice": {
+      "quiz": true,
+      "prompt": "Check-in rápido: o que é o “meio interno”?",
+      "options": [
+       {
+        "label": "A) O líquido dentro das células (LIC)",
+        "correct": false,
+        "branch": [
+         {
+          "id": "r3a",
+          "who": "marina",
+          "text": "Quase! Dentro das células é o líquido intracelular, o LIC. O meio interno é o de fora: o LEC.",
+          "face": "talk",
+          "audio": "./audio/r3a.mp3",
+          "react": {
+           "rafa": "worried",
+           "leo": "normal"
+          }
+         }
+        ]
+       },
+       {
+        "label": "B) O líquido extracelular (LEC), fora das células",
+        "correct": true,
+        "branch": [
+         {
+          "id": "r3b",
+          "who": "rafa",
+          "text": "É o LEC! Eu ia errar com a cola. Agora eu sei o porquê.",
+          "face": "happy",
+          "audio": "./audio/r3b.mp3",
+          "react": {
+           "leo": "happy",
+           "marina": "happy",
+           "prof": "happy"
+          }
+         }
+        ]
+       },
+       {
+        "label": "C) Só o sangue",
+        "correct": false,
+        "branch": [
+         {
+          "id": "r3c",
+          "who": "prof",
+          "text": "O sangue entra na história: o plasma faz parte do LEC. Mas o meio interno também inclui o líquido entre as células.",
+          "face": "talk",
+          "audio": "./audio/r3c.mp3",
+          "react": {
+           "rafa": "thinking",
+           "leo": "normal"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "b20",
+     "who": "prof",
+     "text": "E quando isso quebra? Aparece a doença. Segundo o Guyton, doença em geral é um distúrbio da homeostase. Se for grave, pode levar à morte.",
+     "face": "talk",
+     "audio": "./audio/b20.mp3",
+     "react": {
+      "rafa": "worried",
+      "leo": "surprised",
+      "marina": "normal"
+     },
+     "slide": 4
+    },
+    {
+     "id": "b21",
+     "who": "marina",
+     "text": "E como o corpo percebe que saiu do normal e corrige? Tem alguém no comando?",
+     "face": "curious",
+     "audio": "./audio/b21.mp3",
+     "react": {
+      "prof": "happy",
+      "rafa": "thinking",
+      "leo": "normal"
+     },
+     "slide": 4
+    },
+    {
+     "id": "b22",
+     "who": "prof",
+     "text": "Ótima pergunta, Marina! São os sistemas de controle, como o feedback. É o próximo tema, e já já a gente chega nele.",
+     "face": "talk",
+     "audio": "./audio/b22.mp3",
+     "react": {
+      "marina": "happy",
+      "leo": "normal",
+      "rafa": "normal"
+     },
+     "slide": 4,
+     "choice": {
+      "prompt": "Fim da aula. Qual a sua última reação?",
+      "options": [
+       {
+        "label": "🔥 Faz sentido!",
+        "branch": [
+         {
+          "id": "r4a",
+          "who": "prof",
+          "text": "Que bom! Agora fixe com as suas palavras. É isso que fica na prova e na vida.",
+          "face": "talk",
+          "audio": "./audio/r4a.mp3",
+          "react": {
+           "rafa": "happy",
+           "leo": "happy",
+           "marina": "happy"
+          }
+         }
+        ]
+       },
+       {
+        "label": "🤯 Explica de novo com analogia",
+        "branch": [
+         {
+          "id": "r4b",
+          "who": "leo",
+          "text": "É o chuveiro: tá frio, você mexe no registro, esquenta demais, volta um pouco. O corpo faz isso o dia todo pro ambiente da célula ficar certinho.",
+          "face": "excited",
+          "audio": "./audio/r4b.mp3",
+          "react": {
+           "marina": "laugh",
+           "rafa": "thinking",
+           "prof": "happy"
+          }
+         }
+        ]
+       },
+       {
+        "label": "😂 Ri junto",
+        "branch": [
+         {
+          "id": "r4c",
+          "who": "rafa",
+          "text": "Pode rir! Pela primeira vez eu entendi e não só decorei.",
+          "face": "happy",
+          "audio": "./audio/r4c.mp3",
+          "react": {
+           "leo": "laugh",
+           "marina": "laugh",
+           "prof": "happy"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "b23",
+     "who": "prof",
+     "text": "Resumindo: as células vivem no líquido extracelular, o meio interno. Mantê-lo quase constante é a homeostase. Quando falha, vem a doença.",
+     "face": "talk",
+     "audio": "./audio/b23.mp3",
+     "react": {
+      "rafa": "happy",
+      "leo": "happy",
+      "marina": "happy"
+     },
+     "slide": 5
+    },
+    {
+     "id": "b24",
+     "who": "rafa",
+     "text": "Rasguei a cola. Agora eu faço o resumo com as minhas palavras.",
+     "face": "happy",
+     "audio": "./audio/b24.mp3",
+     "react": {
+      "marina": "laugh",
+      "leo": "laugh",
+      "prof": "happy"
+     },
+     "cola": "torn",
+     "slide": 5
+    },
+    {
+     "id": "b25",
+     "who": "leo",
+     "text": "Fim da cena um! No próximo episódio: os compartimentos de líquido do corpo. Se eu não me distrair antes.",
+     "face": "laugh",
+     "audio": "./audio/b25.mp3",
+     "react": {
+      "rafa": "happy",
+      "marina": "happy",
+      "prof": "happy"
+     },
+     "slide": 5
+    }
+   ]
+  }
+ }
+}</script>
+<script>
+(function(){
+"use strict";
+var DATA=JSON.parse(document.getElementById('scene-data').textContent);
+var CH=DATA.characters, SCENE=DATA.scenes[DATA.playableScene], BEATS=SCENE.beats;
+var $=function(s){return document.querySelector(s)};
+var ST={i:-1,branch:null,cur:null,mood:{},cola:'none',slide:0,sound:true,auto:false,score:{ok:0,n:0},fb:'',chosen:null,timer:null,mode:'idle',started:false};
+var AUD={cache:{},missing:{},loaded:{},cur:null,curId:null};
+
+/* ---------- FACES (SVG) ---------- */
+var SKIN={prof:'#e2b48c',leo:'#f1c9a0',rafa:'#f6d9c3',marina:'#9a6a4a'};
+function eyesSVG(t,ch){
+  var L=46,R=74,y=56,o='';
+  function eye(x,rx,ry,px,py,pr){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="#fff" stroke="#222" stroke-width="1.5"/><circle cx="'+(x+px)+'" cy="'+(y+py)+'" r="'+pr+'" fill="#222"/>';}
+  switch(t){
+    case 'wide': o=eye(L,8.5,10,0,0,2.6)+eye(R,8.5,10,0,0,2.6);break;
+    case 'happy': o='<path d="M38 58 Q46 47 54 58" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round"/><path d="M66 58 Q74 47 82 58" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round"/>';break;
+    case 'sparkle': o=eye(L,7.5,9,0,0,4.2)+eye(R,7.5,9,0,0,4.2)+'<circle cx="'+(L+1.8)+'" cy="'+(y-2.2)+'" r="1.6" fill="#fff"/><circle cx="'+(R+1.8)+'" cy="'+(y-2.2)+'" r="1.6" fill="#fff"/>';break;
+    case 'side': o=eye(L,7,8,3.6,0,3.3)+eye(R,7,8,3.6,0,3.3);break;
+    case 'up': o=eye(L,7,8,2,-3.5,3.3)+eye(R,7,8,2,-3.5,3.3);break;
+    case 'down': o=eye(L,7,8,2,3.4,3.3)+eye(R,7,8,2,3.4,3.3)+'<path d="M38 52 Q46 48 54 52 L54 56 L38 56Z" fill="'+SKIN[ch]+'"/><path d="M66 52 Q74 48 82 52 L82 56 L66 56Z" fill="'+SKIN[ch]+'"/>';break;
+    default: o=eye(L,7,8,0,0,3.5)+eye(R,7,8,0,0,3.5);
+  }
+  return o;
+}
+function browsSVG(t){
+  var s='fill="none" stroke="#2a2018" stroke-width="3.2" stroke-linecap="round"';
+  switch(t){
+    case 'raised': return '<path d="M37 40 Q46 34 55 40" '+s+'/><path d="M65 40 Q74 34 83 40" '+s+'/>';
+    case 'worried': return '<path d="M37 46 L55 39" '+s+'/><path d="M65 39 L83 46" '+s+'/>';
+    case 'one': return '<path d="M37 44 Q46 41 55 44" '+s+'/><path d="M65 38 Q74 31 83 38" '+s+'/>';
+    case 'flat': return '<path d="M38 43 L54 43" '+s+'/><path d="M66 43 L82 43" '+s+'/>';
+    default: return '<path d="M38 44 Q46 40 54 44" '+s+'/><path d="M66 44 Q74 40 82 44" '+s+'/>';
+  }
+}
+function mouthSVG(t){
+  var s='fill="none" stroke="#3b1d14" stroke-width="3" stroke-linecap="round"';
+  switch(t){
+    case 'talk': return '<ellipse class="mouthTalk" cx="60" cy="80" rx="8" ry="6" fill="#5a1d1d"/>';
+    case 'O': return '<ellipse cx="60" cy="81" rx="5.5" ry="7.5" fill="#5a1d1d"/>';
+    case 'o': return '<ellipse cx="60" cy="80" rx="3.5" ry="3.5" fill="#5a1d1d"/>';
+    case 'flat': return '<path d="M50 80 L70 80" '+s+'/>';
+    case 'worry': return '<path d="M48 85 Q54 76 60 82 Q66 88 72 79" '+s+'/>';
+    case 'smirk': return '<path d="M50 80 Q62 86 74 75" '+s+'/>';
+    case 'laugh': return '<path d="M44 73 Q60 102 76 73 Z" fill="#5a1d1d" stroke="#3b1d14" stroke-width="2"/><path d="M48 74 L72 74 L70 79 L50 79Z" fill="#fff"/>';
+    case 'grin': return '<path d="M46 74 Q60 94 74 74 Z" fill="#fff" stroke="#3b1d14" stroke-width="2.5"/>';
+    case 'big': return '<path d="M47 75 Q60 92 73 75" '+s+'/>';
+    default: return '<path d="M50 77 Q60 85 70 77" '+s+'/>';
+  }
+}
+var EXPR={
+ normal:{e:'open',b:'neutral',m:'smile'}, talk:{e:'open',b:'neutral',m:'talk'},
+ worried:{e:'wide',b:'worried',m:'worry',x:['sweat']}, distracted:{e:'down',b:'flat',m:'o',x:['phone']},
+ caught:{e:'wide',b:'worried',m:'worry',x:['sweat','blush']}, thinking:{e:'up',b:'one',m:'flat',x:['think']},
+ surprised:{e:'wide',b:'raised',m:'O',x:['bang']}, sneaky:{e:'side',b:'one',m:'smirk',x:['sweat1']},
+ laugh:{e:'happy',b:'raised',m:'laugh',x:['blush']}, happy:{e:'happy',b:'neutral',m:'big',x:['blush']},
+ curious:{e:'sparkle',b:'raised',m:'smile',x:['spark']}, excited:{e:'sparkle',b:'raised',m:'grin',x:['spark']}
+};
+function extrasSVG(x){
+  var o='';
+  (x||[]).forEach(function(k){
+    if(k==='sweat'||k==='sweat1') o+='<path d="M96 38 Q101 48 96 52 Q91 48 96 38Z" fill="#8ecbff" stroke="#3b8ed0" stroke-width="1"/>'+(k==='sweat'?'<path d="M22 44 Q26 52 22 55 Q18 52 22 44Z" fill="#8ecbff" stroke="#3b8ed0" stroke-width="1"/>':'');
+    if(k==='blush') o+='<ellipse cx="36" cy="72" rx="7" ry="4" fill="#ff7a8a" opacity=".55"/><ellipse cx="84" cy="72" rx="7" ry="4" fill="#ff7a8a" opacity=".55"/>';
+    if(k==='phone') o+='<rect x="84" y="96" width="22" height="34" rx="4" fill="#222" stroke="#8cf" stroke-width="2"/><rect x="87" y="100" width="16" height="22" fill="#6cf"/>';
+    if(k==='think') o+='<circle cx="100" cy="30" r="3" fill="#fff"/><circle cx="106" cy="20" r="4.5" fill="#fff"/><text x="106" y="24" font-size="9" font-weight="bold" text-anchor="middle" fill="#333">?</text>';
+    if(k==='bang') o+='<text x="100" y="26" font-size="26" font-weight="900" fill="#ffd23f" stroke="#c60" stroke-width="1">!</text>';
+    if(k==='spark') o+='<path d="M100 14 L102 21 L109 23 L102 25 L100 32 L98 25 L91 23 L98 21Z" fill="#ffd23f"/>';
+  });
+  return o;
+}
+var HAIR={
+ prof:{back:'<circle cx="60" cy="13" r="13" fill="#4a3a63"/>',front:'<path d="M23 58 Q20 12 60 15 Q100 12 97 58 Q92 34 60 33 Q28 34 23 58Z" fill="#4a3a63"/>',acc:'<g fill="none" stroke="#2c2c2c" stroke-width="2.6"><circle cx="46" cy="56" r="12"/><circle cx="74" cy="56" r="12"/><path d="M58 56 L62 56"/></g>',shirt:'#7b5ea7',collar:'<path d="M42 108 L60 128 L78 108 L60 106Z" fill="#fff"/>'},
+ leo:{back:'',front:'<path d="M22 54 L18 24 L35 36 L40 8 L54 31 L68 5 L76 31 L93 12 L92 38 L99 54 Q90 30 60 30 Q32 30 22 54Z" fill="#e2791c"/>',acc:'<circle cx="23" cy="64" r="4" fill="#fff"/><path d="M23 68 Q18 90 36 108" fill="none" stroke="#fff" stroke-width="1.6"/>',shirt:'#ff9f1c',collar:''},
+ rafa:{back:'',front:'<path d="M24 56 Q18 14 60 15 Q102 14 96 56 Q93 34 77 33 Q60 42 43 33 Q27 34 24 56Z" fill="#1d1a22"/>',acc:'<ellipse cx="46" cy="68" rx="8" ry="2.6" fill="#7a5c8a" opacity=".5"/><ellipse cx="74" cy="68" rx="8" ry="2.6" fill="#7a5c8a" opacity=".5"/>',shirt:'#c9302c',collar:'<path d="M44 106 Q60 120 76 106" fill="none" stroke="#fff" stroke-width="3"/>'},
+ marina:{back:'<g fill="#2b1810"><circle cx="30" cy="40" r="15"/><circle cx="44" cy="22" r="15"/><circle cx="62" cy="15" r="16"/><circle cx="80" cy="22" r="15"/><circle cx="92" cy="40" r="15"/><circle cx="22" cy="62" r="10"/><circle cx="98" cy="62" r="10"/></g>',front:'<path d="M26 56 Q26 28 60 28 Q94 28 94 56 Q88 40 60 40 Q32 40 26 56Z" fill="#2b1810"/>',acc:'<circle cx="24" cy="74" r="3" fill="#ffd23f"/><circle cx="96" cy="74" r="3" fill="#ffd23f"/>',shirt:'#1fa89c',collar:''}
+};
+function faceSVG(ch,expr,speaking){
+  var E=EXPR[expr]||EXPR.normal, h=HAIR[ch], m=E.m;
+  if(speaking && (m==='smile'||m==='flat'||m==='o'||m==='worry'||m==='smirk'||m==='O'||m==='big')) m='talk';
+  return '<svg class="head" viewBox="0 0 120 140" role="img" aria-label="'+CH[ch].name+'">'+
+   h.back+
+   '<path d="M8 140 Q8 108 60 106 Q112 108 112 140Z" fill="'+h.shirt+'"/>'+(h.collar||'')+
+   '<rect x="50" y="90" width="20" height="20" fill="'+SKIN[ch]+'"/>'+
+   '<circle cx="24" cy="62" r="6" fill="'+SKIN[ch]+'"/><circle cx="96" cy="62" r="6" fill="'+SKIN[ch]+'"/>'+
+   '<ellipse cx="60" cy="58" rx="36" ry="40" fill="'+SKIN[ch]+'"/>'+
+   h.front+
+   eyesSVG(E.e,ch)+browsSVG(E.b)+mouthSVG(m)+h.acc+extrasSVG(E.x)+'</svg>';
+}
+function colaSVG(state){
+  if(state==='torn') return '<svg viewBox="0 0 60 60"><g transform="rotate(-18 20 30)"><path d="M6 10 L28 10 L24 24 L30 40 L6 52Z" fill="#fff" stroke="#999"/></g><g transform="rotate(16 44 34)"><path d="M32 12 L56 14 L54 54 L30 44 L34 28Z" fill="#fff" stroke="#999"/></g></svg>';
+  var big=state==='caught';
+  return '<svg viewBox="0 0 60 60"><g transform="rotate('+(big?-6:8)+' 30 30)"><rect x="'+(big?6:16)+'" y="'+(big?4:14)+'" width="'+(big?48:34)+'" height="'+(big?52:40)+'" fill="#fffbe0" stroke="#b9a64a" stroke-width="2"/>'+
+   '<path d="M'+(big?12:21)+' '+(big?14:22)+' h'+(big?32:22)+' M'+(big?12:21)+' '+(big?22:29)+' h'+(big?26:16)+' M'+(big?12:21)+' '+(big?30:36)+' h'+(big?30:20)+' M'+(big?12:21)+' '+(big?38:43)+' h'+(big?20:10)+'" stroke="#444" stroke-width="2.2"/>'+
+   (big?'<text x="30" y="52" font-size="9" font-weight="900" text-anchor="middle" fill="#d00">COLA</text>':'')+'</g></svg>';
+}
+
+/* ---------- SLIDES (SVG 400x250) ---------- */
+var T=function(x,y,s,txt,extra){return '<text x="'+x+'" y="'+y+'" font-size="'+s+'" '+(extra||'')+'>'+txt+'</text>';};
+function bar(color,title,n){return '<rect width="400" height="250" fill="#fffdf2"/><rect width="400" height="42" fill="'+color+'"/>'+T(14,28,19,title,'font-weight="800" fill="#fff"')+T(386,28,12,n+'/5','fill="#fff" text-anchor="end" opacity=".85"');}
+var SLIDES=[
+function(){return bar('#7b5ea7','O que é Meio Interno?',1)+
+ '<g transform="translate(18,56)"><circle cx="42" cy="22" r="16" fill="#f1c9a0" stroke="#7b5ea7" stroke-width="2"/><rect x="18" y="42" width="48" height="66" rx="14" fill="#cdb8f0" stroke="#7b5ea7" stroke-width="2"/><rect x="10" y="48" width="12" height="52" rx="6" fill="#cdb8f0" stroke="#7b5ea7" stroke-width="2"/><rect x="62" y="48" width="12" height="52" rx="6" fill="#cdb8f0" stroke="#7b5ea7" stroke-width="2"/><rect x="24" y="106" width="14" height="52" rx="6" fill="#cdb8f0" stroke="#7b5ea7" stroke-width="2"/><rect x="46" y="106" width="14" height="52" rx="6" fill="#cdb8f0" stroke="#7b5ea7" stroke-width="2"/>'+
+ '<g fill="#ffb347" stroke="#c9741a"><circle cx="34" cy="62" r="5"/><circle cx="50" cy="74" r="5"/><circle cx="36" cy="88" r="5"/><circle cx="52" cy="100" r="5"/><circle cx="32" cy="124" r="4"/><circle cx="52" cy="128" r="4"/></g></g>'+
+ T(122,84,17,'≈ 100 trilhões de células','font-weight="700" fill="#2a2150"')+T(122,116,15,'Cada célula = uma unidade viva','fill="#333"')+T(122,148,15,'Todas precisam de um','fill="#333"')+T(122,168,15,'ambiente estável pra viver','fill="#333"')+
+ '<rect x="122" y="188" width="262" height="40" rx="10" fill="#efe7ff" stroke="#7b5ea7"/>'+T(134,213,14,'Fisiologia = como o corpo funciona','fill="#4a3a63" font-weight="700"');},
+function(){return bar('#1f7fc4','A Célula no Aquário (LEC × LIC)',2)+
+ '<rect x="12" y="52" width="190" height="186" rx="12" fill="#bfe9ff" stroke="#2a8bd1" stroke-width="3"/>'+T(107,72,12.5,'LEC = líquido de FORA','font-weight="800" fill="#145a8d" text-anchor="middle"')+
+ '<circle cx="107" cy="152" r="52" fill="#ffe7a8" stroke="#e09f1f" stroke-width="3"/><circle cx="107" cy="152" r="14" fill="#a47bd6" stroke="#6b3fa8" stroke-width="2"/>'+T(107,125,12,'LIC = DENTRO','font-weight="800" fill="#8a5a00" text-anchor="middle"')+
+ '<g fill="#fff" stroke="#2a8bd1" opacity=".8"><circle cx="34" cy="100" r="5"/><circle cx="26" cy="124" r="3"/><circle cx="178" cy="110" r="6"/><circle cx="170" cy="210" r="4"/></g>'+
+ T(107,228,10.5,'Claude Bernard: “meio interno”','fill="#145a8d" text-anchor="middle" font-style="italic"')+
+ T(214,64,11,'mEq/L (aprox.)','fill="#555"')+T(318,64,12,'LEC','font-weight="800" fill="#1f7fc4" text-anchor="middle"')+T(366,64,12,'LIC','font-weight="800" fill="#e09f1f" text-anchor="middle"')+
+ [['Na⁺','142','10'],['K⁺','4','140'],['Cl⁻','108','4']].map(function(r,k){var y=90+k*28;return '<rect x="210" y="'+(y-18)+'" width="180" height="24" rx="6" fill="'+(k%2?'#eef6fc':'#f7f1e1')+'"/>'+T(220,y,16,r[0],'font-weight="800" fill="#333"')+T(318,y,16,r[1],'fill="#1f7fc4" font-weight="700" text-anchor="middle"')+T(366,y,16,r[2],'fill="#c47a0a" font-weight="700" text-anchor="middle"');}).join('')+
+ T(214,182,12.5,'Água ≈ 60% do peso do corpo','font-weight="700" fill="#333"')+'<rect x="214" y="190" width="108" height="17" rx="4" fill="#f0b73c"/><rect x="322" y="190" width="60" height="17" rx="4" fill="#4aa6e8"/>'+
+ T(268,202,10,'LIC ≈ 40%','text-anchor="middle" fill="#4a3000" font-weight="700"')+T(352,202,10,'LEC ≈ 20%','text-anchor="middle" fill="#fff" font-weight="700"')+
+ T(214,226,11.5,'LEC = plasma + líquido','fill="#145a8d" font-weight="700"')+T(214,241,11.5,'entre as células (intersticial)','fill="#145a8d"');},
+function(){return bar('#2e9e57','Homeostase = Equilíbrio Dinâmico',3)+
+ '<rect x="20" y="86" width="360" height="62" fill="#c9f0d6" stroke="#2e9e57" stroke-dasharray="5 4"/><path d="M20 117 L380 117" stroke="#2e9e57" stroke-width="2" stroke-dasharray="3 4"/>'+T(26,80,11.5,'faixa normal (quase constante)','fill="#1c6b3a" font-weight="700"')+
+ '<path d="M20 117 Q45 76 70 117 T120 117 T170 117 T220 117 T270 117 T320 117 T370 117" fill="none" stroke="#d3382c" stroke-width="3.5"/>'+
+ T(210,170,13.5,'Sobe? O corpo desce. Desce? O corpo sobe.','text-anchor="middle" fill="#333" font-weight="700"')+
+ '<rect x="26" y="182" width="170" height="52" rx="10" fill="#ecf8f0" stroke="#2e9e57"/>'+T(36,203,12.5,'Não é ficar parado:','fill="#1c6b3a" font-weight="800"')+T(36,222,12.5,'é voltar o tempo todo','fill="#1c6b3a"')+
+ '<rect x="204" y="182" width="172" height="52" rx="10" fill="#fff3d6" stroke="#e0a21f"/>'+T(214,203,12.5,'Walter Cannon (séc. XX)','fill="#7a5200" font-weight="800"')+T(214,222,12.5,'deu o nome “homeostase”','fill="#7a5200"');},
+function(){return bar('#c4372b','Quando quebra? Doença',4)+
+ '<rect x="20" y="62" width="360" height="40" fill="#ffd9d4"/><rect x="20" y="136" width="360" height="40" fill="#ffd9d4"/><rect x="20" y="102" width="360" height="34" fill="#c9f0d6" stroke="#2e9e57" stroke-dasharray="5 4"/>'+
+ T(26,126,11,'faixa normal','fill="#1c6b3a" font-weight="700"')+
+ '<path d="M20 119 Q40 112 60 119 T100 119 Q125 94 150 119 T200 119 Q235 76 265 119 T320 119 Q350 68 380 90" fill="none" stroke="#d3382c" stroke-width="3.5"/>'+
+ T(326,78,22,'⚠','fill="#c4372b"')+
+ T(200,198,14,'Doença = distúrbio da homeostase','text-anchor="middle" font-weight="800" fill="#7a1f17"')+
+ T(200,218,12.5,'Se for grave, pode levar à morte','text-anchor="middle" fill="#333"')+
+ T(200,238,12,'ex.: temperatura · glicose · sal e água','text-anchor="middle" fill="#555" font-style="italic"');},
+function(){return bar('#e0731c','Resumo da Cena 1',5)+
+ [['1','Células vivem no LEC','= o “meio interno”','#1f7fc4'],['2','Homeostase = manter o meio interno','quase constante (Cannon)','#2e9e57'],['3','Falhou? Doença','(grave → morte)','#c4372b']].map(function(r,k){var y=54+k*50;return '<rect x="16" y="'+y+'" width="368" height="42" rx="10" fill="#fff" stroke="'+r[3]+'" stroke-width="2.5"/><circle cx="38" cy="'+(y+21)+'" r="14" fill="'+r[3]+'"/>'+T(38,y+27,17,r[0],'text-anchor="middle" fill="#fff" font-weight="800"')+T(62,y+19,14.5,r[1],'font-weight="800" fill="#222"')+T(62,y+35,12.5,r[2],'fill="#555"');}).join('')+
+ '<rect x="16" y="208" width="368" height="30" rx="8" fill="#f3f0e6"/>'+T(200,228,12.5,'Próximo: Compartimentos de líquido ▸ (em breve)','text-anchor="middle" fill="#666"');}
+];
+function showSlide(n){
+  if(n===ST.slide && $('#screen').firstChild) return;
+  ST.slide=n;
+  var s=SLIDES[n-1](); var el=$('#screen');
+  el.innerHTML='<svg class="slide anim" viewBox="0 0 400 250" font-family="system-ui,Segoe UI,Arial,sans-serif" role="img" aria-label="Slide '+n+' de 5: '+DATA.slides[n-1].title+'">'+s+'</svg>';
+}
+
+/* ---------- RENDER ---------- */
+var ORDER=['prof','leo','rafa','marina'];
+function renderTiles(speaker,faceOverride){
+  ORDER.forEach(function(k){
+    var t=$('#t-'+k), c=CH[k]; var sp=(k===speaker);
+    var expr=sp?(faceOverride||'talk'):(ST.mood[k]||'normal');
+    t.style.setProperty('--c',c.color); t.style.setProperty('--bg',c.bg);
+    t.className='tile'+(sp?' speaking':'');
+    var extra='';
+    if(k==='rafa'){extra='<div class="cola '+ST.cola+'">'+(ST.cola==='none'||ST.cola==='hidden'?'':colaSVG(ST.cola))+'</div><div class="stamp'+(ST.cola==='caught'?' on':'')+'">DESMASCARADO!</div>';}
+    t.innerHTML=faceSVG(k,expr,sp)+'<div class="nm">'+c.name+'</div><div class="rl">'+c.role+'</div>'+extra;
+  });
+}
+function placeBubble(speaker,line){
+  var b=$('#bubble'), c=CH[speaker]; b.style.setProperty('--c',c.color);
+  b.innerHTML='<span class="who">'+c.name+' · '+c.role+'</span>'+(line.note?'<span class="note">('+line.note+')</span>':'')+'<span id="btxt">'+line.text.replace(/</g,'<')+'</span><i class="tail down" id="tail"></i>';
+  requestAnimationFrame(function(){
+    var tl=$('#tail'), t=$('#t-'+speaker); if(!tl||!t) return;
+    var br=b.getBoundingClientRect(), tr=t.getBoundingClientRect();
+    var up=tr.bottom<=br.top+4;
+    tl.className='tail '+(up?'up':'down');
+    var x=tr.left+tr.width/2-br.left-8; x=Math.max(14,Math.min(br.width-30,x)); tl.style.left=x+'px';
+  });
+}
+function renderInfo(){
+  var main=BEATS.length;
+  var pos=Math.max(0,ST.i+1);
+  $('#cnt').textContent=pos+'/'+main; $('#prog').style.width=(pos/main*100)+'%';
+  $('#info').innerHTML='<b>Cena 1 · Homeostase</b><br>Fala '+pos+' de '+main+'<br>Slide: '+DATA.slides[ST.slide-1].title+'<br>Check-ins certos: '+ST.score.ok+'/'+ST.score.n+'<br><span style="opacity:.75">Espaço / → avança</span>';
+}
+function setStat(kind,line){
+  var f=line?(line.audio||''):'', who=line?CH[line.who].name:'';
+  var m={loading:'⏳ Carregando voz de '+who+'…',playing:'🔊 '+who+' falando ('+f+')',done:'✔ Fim da fala',missing:'🔇 Sem áudio local ('+f+') — seguindo só com texto',mute:'🔈 Som desligado',tap:'👆 Toque em 🔊 para ouvir'};
+  $('#astat').textContent=m[kind]||'';
+}
+
+/* ---------- AUDIO (lazy, on demand) ---------- */
+function stopAudio(){ if(AUD.cur){try{AUD.cur.pause();}catch(e){} AUD.cur.onended=null;} AUD.cur=null; }
+function playLine(line,manual){
+  stopAudio(); clearTimeout(ST.timer);
+  if(!line.audio){setStat('missing',line);return afterAudio(line,true);}
+  if(!ST.sound && !manual){setStat('mute',line);return afterAudio(line,true);}
+  if(AUD.missing[line.id]){setStat('missing',line);return afterAudio(line,true);}
+  var a=AUD.cache[line.id];
+  if(!a){
+    a=new Audio(line.audio); a.preload='auto'; AUD.cache[line.id]=a;
+    a.addEventListener('error',function(){AUD.missing[line.id]=true; if(AUD.curId===line.id){setStat('missing',line);afterAudio(line,true);} });
+    a.addEventListener('canplaythrough',function(){AUD.loaded[line.id]=true;},{once:true});
+  }
+  AUD.cur=a; AUD.curId=line.id;
+  try{a.currentTime=0;}catch(e){}
+  setStat('loading',line);
+  a.onended=function(){ if(AUD.curId===line.id){setStat('done',line);afterAudio(line,false);} };
+  var p; try{p=a.play();}catch(e){p=null;}
+  if(p&&p.then){p.then(function(){ if(AUD.curId===line.id && !AUD.missing[line.id]) setStat('playing',line); }).catch(function(err){
+    if(err&&err.name==='NotAllowedError'){setStat('tap',line);}
+    else if(err&&err.name==='AbortError'){/* interrupted by next line */}
+    else {AUD.missing[line.id]=true; if(AUD.curId===line.id){setStat('missing',line);afterAudio(line,true);} }
+  });}
+}
+function afterAudio(line,noAudio){
+  if(!ST.auto || ST.mode!=='next') return;
+  clearTimeout(ST.timer);
+  var wait=noAudio?Math.max(2200,line.text.length*55):700;
+  ST.timer=setTimeout(function(){ if(ST.auto&&ST.mode==='next') next(); },wait);
+}
+
+/* ---------- FLOW ---------- */
+function applyLine(line){
+  if(line.react){Object.keys(line.react).forEach(function(k){ST.mood[k]=line.react[k];});}
+  if(line.cola) ST.cola=line.cola;
+  if(line.slide) showSlide(line.slide);
+}
+function present(line,isMain){
+  ST.cur=line; applyLine(line);
+  renderTiles(line.who,line.face); placeBubble(line.who,line); renderInfo();
+  if(isMain && line.choice){ST.mode='choice';}
+  else {ST.mode='next';}
+  renderPanel(); playLine(line,false);
+}
+function goto(n){
+  ST.i=n; ST.branch=null; ST.fb=''; ST.chosen=null;
+  if(n>=BEATS.length){return endScene();}
+  present(BEATS[n],true);
+}
+function next(){
+  if(!ST.started) return;
+  clearTimeout(ST.timer);
+  if(ST.mode==='choice') return;
+  if(ST.branch){
+    if(ST.branch.length){present(ST.branch.shift(),false);return;}
+    ST.branch=null; ST.fb='';
+  }
+  goto(ST.i+1);
+}
+function choose(k){
+  var b=BEATS[ST.i], o=b.choice.options[k]; if(!o||ST.mode!=='choice') return;
+  ST.chosen=k; ST.mode='branch';
+  if(b.choice.quiz){ST.score.n++; if(o.correct) ST.score.ok++; ST.fb=o.correct?'✅ Certo!':'❌ Quase! A resposta certa está em verde.';}
+  else ST.fb='';
+  ST.branch=o.branch.slice();
+  var first=ST.branch.shift(); present(first,false);
+  ST.mode='next'; renderPanel();
+}
+function renderPanel(){
+  var P=$('#pcontent'), b=BEATS[ST.i]||{}, h='';
+  if(ST.mode==='choice' || (b.choice && ST.chosen!==null && ST.i>=0 && ST.mode!=='idle')){
+    var c=b.choice, chosen=ST.chosen;
+    h+='<div class="choice"><div class="q">'+(chosen===null?'<button class="ico" id="bRep" aria-label="Ouvir de novo" title="Ouvir de novo" style="float:right;min-height:30px;width:36px;font-size:15px;margin-left:6px">🔁</button>':'')+c.prompt+'</div><div class="opts">';
+    c.options.forEach(function(o,k){
+      var cls='opt'; if(chosen!==null){ if(c.quiz&&o.correct) cls+=' ok'; else if(c.quiz&&k===chosen) cls+=' bad'; }
+      h+='<button class="'+cls+'" data-k="'+k+'" '+(chosen!==null?'disabled':'')+'>'+o.label+'</button>';
+    });
+    h+='</div>'+(chosen!==null?'<div class="fb">'+ST.fb+'</div>':'')+'</div>';
+    if(chosen!==null) h+=ctrlRow();
+  } else h=ctrlRow();
+  P.innerHTML=h;
+  P.querySelectorAll('button.opt').forEach(function(x){x.onclick=function(){choose(+x.getAttribute('data-k'));};});
+  var bn=$('#bNext'); if(bn) bn.onclick=next;
+  var br=$('#bRep'); if(br) br.onclick=function(){ if(ST.cur) playLine(ST.cur,true); };
+  var ba=$('#bAuto'); if(ba) ba.onclick=function(){ST.auto=!ST.auto; ba.classList.toggle('on',ST.auto); if(ST.auto&&ST.mode==='next') afterAudio(ST.cur,!AUD.cur||AUD.cur.paused);};
+  var bs=$('#bSnd'); if(bs) bs.onclick=function(){ST.sound=!ST.sound; bs.textContent=ST.sound?'🔊':'🔇'; bs.classList.toggle('on',!ST.sound); if(!ST.sound){stopAudio();setStat('mute',ST.cur);} };
+}
+function ctrlRow(){
+  var last=(ST.i===BEATS.length-1 && !(ST.branch&&ST.branch.length));
+  var dis=(ST.mode==='choice')?' disabled':'';
+  return '<div class="row"><button class="ico" id="bRep" aria-label="Ouvir de novo" title="Ouvir de novo">🔁</button><button class="main" id="bNext"'+dis+'>'+(last?'Finalizar ✔':'Próximo ▶')+'</button><button class="ico'+(ST.auto?' on':'')+'" id="bAuto" aria-label="Avanço automático" title="Avanço automático">⏩</button><button class="ico'+(ST.sound?'':' on')+'" id="bSnd" aria-label="Som" title="Som ligado/desligado">'+(ST.sound?'🔊':'🔇')+'</button></div>';
+}
+function endScene(){
+  stopAudio(); ST.mode='end';
+  $('#endTxt').innerHTML='Você assistiu à cena completa de <b>Homeostase</b> e acertou <b>'+ST.score.ok+'/'+ST.score.n+'</b> no check-in. O Rafa rasgou a cola e aprendeu de verdade. 😉';
+  $('#endChaps').innerHTML=chapHTML();
+  $('#ovEnd').classList.add('on');
+}
+function chapHTML(){
+  return DATA.concepts.map(function(c){
+    var play=c.status==='playable';
+    return '<div class="chap '+(play?'play':'soon')+'"><span class="b">'+(play?'▶ jogável':'🔒 em breve')+'</span><div><b>'+c.n+'. '+c.title+'</b><br><span style="opacity:.85">'+c.desc+'</span></div></div>';
+  }).join('');
+}
+function manifestHTML(){
+  var all=[]; BEATS.forEach(function(b){all.push(b); if(b.choice) b.choice.options.forEach(function(o){o.branch.forEach(function(l){all.push(l);});});});
+  return all.map(function(l){
+    var st=AUD.missing[l.id]?'✖':(AUD.loaded[l.id]?'✔':'•');
+    return '<tr><td>'+st+'</td><td>'+CH[l.who].name+'</td><td><code>'+(l.audio||'—')+'</code></td></tr>';
+  }).join('');
+}
+function restart(){
+  stopAudio(); clearTimeout(ST.timer);
+  ST.i=-1;ST.branch=null;ST.mood=JSON.parse(JSON.stringify(SCENE.initialMood));ST.cola='none';ST.slide=0;ST.score={ok:0,n:0};ST.fb='';ST.chosen=null;
+  $('#screen').innerHTML=''; ['#ovEnd','#ovMap','#ovAud'].forEach(function(s){$(s).classList.remove('on')});
+  ST.started=true; goto(0);
+}
+
+/* ---------- WIRING ---------- */
+$('#cast').innerHTML=ORDER.map(function(k){var c=CH[k];return '<div style="background:'+c.bg+';border:2px solid '+c.color+'"><b style="color:'+c.color+';filter:brightness(1.3)">'+c.name+'</b><br>'+c.role+'</div>';}).join('');
+$('#bStart').onclick=function(){$('#ovStart').classList.remove('on'); ST.sound=true; restart();};
+$('#bStartMute').onclick=function(){$('#ovStart').classList.remove('on'); ST.sound=false; restart();};
+$('#bMap').onclick=function(){$('#chaps').innerHTML=chapHTML(); $('#ovMap').classList.add('on');};
+$('#bMapClose').onclick=function(){$('#ovMap').classList.remove('on');};
+$('#bRestart').onclick=restart;
+$('#bReplay').onclick=restart;
+$('#bEndMap').onclick=function(){$('#ovEnd').classList.remove('on'); $('#chaps').innerHTML=chapHTML(); $('#ovMap').classList.add('on');};
+$('#bAud').onclick=function(){$('#mf').innerHTML=manifestHTML(); $('#ovMap').classList.remove('on'); $('#ovAud').classList.add('on');};
+$('#bAudClose').onclick=function(){$('#ovAud').classList.remove('on');};
+document.addEventListener('keydown',function(e){
+  if(document.querySelector('.ov.on')) return;
+  if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'){ if(ST.mode==='next'){e.preventDefault();next();} }
+  else if(e.key>='1'&&e.key<='3'&&ST.mode==='choice'){choose(+e.key-1);}
+});
+window.addEventListener('resize',function(){ if(ST.cur) placeBubble(ST.cur.who,ST.cur); });
+/* initial idle render */
+ST.mood=JSON.parse(JSON.stringify(SCENE.initialMood));
+renderTiles(null); showSlide(1); ST.slide=1;
+$('#bubble').innerHTML='<span class="who">Sala de aula</span><span id="btxt">Toque em “Começar a aula”.</span><i class="tail down" id="tail"></i>';
+window.__GUYTON={ST:ST,AUD:AUD,BEATS:BEATS,next:next,choose:choose};
+})();
+</script>
+</body>
+</html>
