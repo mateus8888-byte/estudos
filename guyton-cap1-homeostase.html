@@ -73,6 +73,18 @@ table.mf{width:100%;border-collapse:collapse;font-size:12px}
 table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
 .cast{display:flex;gap:6px;margin:8px 0}
 .cast div{flex:1;border-radius:8px;padding:5px;font-size:11px;text-align:center;line-height:1.2}
+.pl{animation:pl 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.rv{opacity:0;animation:rv .5s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes rv{from{opacity:0;transform:scale(.8) translateY(8px)}to{opacity:1;transform:none}}
+.wave{position:absolute;top:3px;right:3px;display:none;gap:2px;height:20px;align-items:flex-end;background:rgba(0,0,0,.6);padding:3px 5px;border-radius:9px;z-index:2}
+.wave i{display:block;width:3px;height:4px;background:#7dffa0;border-radius:2px;animation:wv .6s ease-in-out infinite alternate}
+.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}.wave i:nth-child(4){animation-delay:.1s}.wave i:nth-child(5){animation-delay:.25s}
+@keyframes wv{from{height:3px}to{height:14px}}
+.stage.aplay .tile.speaking .wave{display:flex}
+.stage.aplay .tile.speaking{animation:glow 1s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 0 2px rgba(255,255,255,.15),0 4px 14px rgba(0,0,0,.4)}to{box-shadow:0 0 0 5px var(--c),0 4px 18px rgba(0,0,0,.5)}}
+.stage.aplay .bubble .who::after{content:" 🔊";}
 /* desktop / tablet landscape */
 @media (min-width:820px){
   .stage{grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"slide slide slide prof" "bubble bubble bubble bubble" "s1 s2 s3 info"}
@@ -83,7 +95,7 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
   #t-prof{padding-bottom:6px}
   .choice .opts{grid-template-columns:repeat(3,1fr)}
 }
-@media (max-width:819px){ .tile .rl{display:none} .screen{max-height:31dvh} .screen svg.slide{width:auto;height:100%;max-width:100%} }
+@media (max-width:819px){ .bubble{font-size:clamp(14px,min(5vw,2.7dvh),21px)} .tile .rl{display:none} .screen{max-height:31dvh} .screen svg.slide{width:auto;height:100%;max-width:100%} }
 @media (max-height:640px) and (max-width:819px){ .tile svg.head{height:clamp(46px,10dvh,80px)} .bubble{min-height:60px} }
 </style>
 </head>
@@ -114,8 +126,8 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
   <h2>🩺 Guyton · Cap. 1 · Cena 1</h2>
   <p><b>Homeostase</b> — uma aula-série em que você assiste, reage e escolhe. Protótipo v1 (simples de propósito).</p>
   <div class="cast" id="cast"></div>
-  <p style="font-size:12.5px;opacity:.85">🔊 O áudio de cada fala só é baixado quando a fala é tocada (nada é pré-carregado). Se a pasta <code>audio/</code> não estiver junto do arquivo, a cena roda igual, só sem voz.</p>
-  <button class="big" id="bStart">▶ Começar a aula</button>
+  <p style="font-size:12.5px;opacity:.9">🔊 Cada personagem tem a sua própria voz. Aumente o volume do aparelho (no iPhone, tire do modo silencioso). A aula mostra desenhos do dia a dia no quadro: banana, saleiro, piscina, clara de ovo…</p>
+  <button class="big" id="bStart">▶ Começar a aula (com som)</button>
   <button class="sec" id="bStartMute">Começar sem som</button>
 </div></div>
 
@@ -146,7 +158,7 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
 <script type="application/json" id="scene-data">{
  "meta": {
   "title": "Guyton & Hall · Cap. 1 · Organização Funcional do Corpo Humano e Controle do “Meio Interno”",
-  "version": "v1-prototipo",
+  "version": "v2-ilustrado",
   "audio": "ElevenLabs eleven_multilingual_v2, MP3 mono 24kHz 48kbps, carregado sob demanda"
  },
  "characters": {
@@ -178,7 +190,7 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
  "slides": [
   {
    "id": 1,
-   "title": "O que é Meio Interno?"
+   "title": "Corpo = 100 trilhões de células"
   },
   {
    "id": 2,
@@ -186,15 +198,19 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
   },
   {
    "id": 3,
-   "title": "Homeostase = Equilíbrio Dinâmico"
+   "title": "Banana, saleiro, piscina e ovo (íons e proteínas)"
   },
   {
    "id": 4,
-   "title": "Quando quebra? Doença"
+   "title": "Homeostase = Equilíbrio Dinâmico"
   },
   {
    "id": 5,
-   "title": "Resumo da Cena 1"
+   "title": "Quando quebra? Doença"
+  },
+  {
+   "id": 6,
+   "title": "Resumo visual da Cena 1"
   }
  ],
  "concepts": [
@@ -537,7 +553,7 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
       "leo": "normal",
       "prof": "normal"
      },
-     "slide": 2
+     "slide": 3
     },
     {
      "id": "b16",
@@ -549,7 +565,7 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
       "rafa": "thinking",
       "marina": "normal"
      },
-     "slide": 2
+     "slide": 3
     },
     {
      "id": "b17",
@@ -562,7 +578,7 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
       "leo": "happy",
       "prof": "happy"
      },
-     "slide": 2
+     "slide": 3
     },
     {
      "id": "b18",
@@ -575,7 +591,7 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
       "leo": "normal",
       "marina": "normal"
      },
-     "slide": 3
+     "slide": 4
     },
     {
      "id": "b19",
@@ -588,7 +604,7 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
       "marina": "laugh",
       "rafa": "normal"
      },
-     "slide": 3,
+     "slide": 4,
      "choice": {
       "quiz": true,
       "prompt": "Check-in rápido: o que é o “meio interno”?",
@@ -659,7 +675,7 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
       "leo": "surprised",
       "marina": "normal"
      },
-     "slide": 4
+     "slide": 5
     },
     {
      "id": "b21",
@@ -672,7 +688,7 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
       "rafa": "thinking",
       "leo": "normal"
      },
-     "slide": 4
+     "slide": 5
     },
     {
      "id": "b22",
@@ -685,7 +701,7 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
       "leo": "normal",
       "rafa": "normal"
      },
-     "slide": 4,
+     "slide": 5,
      "choice": {
       "prompt": "Fim da aula. Qual a sua última reação?",
       "options": [
@@ -754,7 +770,7 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
       "leo": "happy",
       "marina": "happy"
      },
-     "slide": 5
+     "slide": 6
     },
     {
      "id": "b24",
@@ -768,7 +784,7 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
       "prof": "happy"
      },
      "cola": "torn",
-     "slide": 5
+     "slide": 6
     },
     {
      "id": "b25",
@@ -781,7 +797,7 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
       "marina": "happy",
       "prof": "happy"
      },
-     "slide": 5
+     "slide": 6
     }
    ]
   }
@@ -883,48 +899,127 @@ function colaSVG(state){
    (big?'<text x="30" y="52" font-size="9" font-weight="900" text-anchor="middle" fill="#d00">COLA</text>':'')+'</g></svg>';
 }
 
-/* ---------- SLIDES (SVG 400x250) ---------- */
+/* ---------- SLIDES (SVG 400x250) — v2 ilustrados ---------- */
 var T=function(x,y,s,txt,extra){return '<text x="'+x+'" y="'+y+'" font-size="'+s+'" '+(extra||'')+'>'+txt+'</text>';};
-function bar(color,title,n){return '<rect width="400" height="250" fill="#fffdf2"/><rect width="400" height="42" fill="'+color+'"/>'+T(14,28,19,title,'font-weight="800" fill="#fff"')+T(386,28,12,n+'/5','fill="#fff" text-anchor="end" opacity=".85"');}
+var NSL=6;
+function bar(color,title,n){return '<rect width="400" height="250" fill="#fffdf2"/><rect width="400" height="42" fill="'+color+'"/>'+T(14,28,19,title,'font-weight="800" fill="#fff"')+T(386,28,12,n+'/'+NSL,'fill="#fff" text-anchor="end" opacity=".85"');}
+function ic(n,x,y,s){return '<g transform="translate('+x+','+y+') scale('+(s/100)+')">'+ICON[n]()+'</g>';}
+function cellSVG(cx,cy,r,face,fill){
+  fill=fill||'#ffe7a8';
+  var o='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'" stroke="#e09f1f" stroke-width="'+Math.max(2,r/12)+'"/>'+
+   '<circle cx="'+(cx-r*.1)+'" cy="'+(cy-r*.28)+'" r="'+(r*.3)+'" fill="#a47bd6" stroke="#6b3fa8" stroke-width="'+Math.max(1.5,r/22)+'"/>';
+  if(face){o+='<circle cx="'+(cx-r*.28)+'" cy="'+(cy+r*.18)+'" r="'+(r*.07)+'" fill="#222"/><circle cx="'+(cx+r*.2)+'" cy="'+(cy+r*.18)+'" r="'+(r*.07)+'" fill="#222"/>'+
+   '<path d="M'+(cx-r*.3)+' '+(cy+r*.34)+' Q'+(cx-r*.04)+' '+(cy+r*.58)+' '+(cx+r*.24)+' '+(cy+r*.34)+'" fill="none" stroke="#222" stroke-width="'+Math.max(1.5,r/18)+'" stroke-linecap="round"/>'+
+   '<ellipse cx="'+(cx-r*.46)+'" cy="'+(cy+r*.34)+'" rx="'+(r*.1)+'" ry="'+(r*.06)+'" fill="#ff7a8a" opacity=".6"/><ellipse cx="'+(cx+r*.4)+'" cy="'+(cy+r*.34)+'" rx="'+(r*.1)+'" ry="'+(r*.06)+'" fill="#ff7a8a" opacity=".6"/>';}
+  return o;
+}
+var ICON={
+ banana:function(){return '<path d="M26 12 C14 44 28 84 84 86 C93 86 96 78 88 76 C54 70 42 44 46 12 Z" fill="#ffd93b" stroke="#a87b00" stroke-width="3" stroke-linejoin="round"/><path d="M33 20 C29 46 42 68 74 77" fill="none" stroke="#fff3a0" stroke-width="4" stroke-linecap="round" opacity=".85"/><path d="M46 14 C47 40 56 60 78 72" fill="none" stroke="#d9a800" stroke-width="2"/><rect x="27" y="3" width="18" height="13" rx="3" fill="#7a5a1c"/><path d="M84 86 C93 86 96 78 88 76Z" fill="#4a330a"/>';},
+ salt:function(){return '<path d="M30 42 L26 88 Q26 95 34 95 L66 95 Q74 95 74 88 L70 42 Z" fill="#eaf6ff" stroke="#6f93ad" stroke-width="3"/><path d="M28 70 L72 70 L74 88 Q74 95 66 95 L34 95 Q26 95 26 88Z" fill="#fff"/><path d="M29 42 Q50 36 71 42 L68 24 Q50 16 32 24Z" fill="#c9d3dc" stroke="#6f93ad" stroke-width="3"/><circle cx="42" cy="28" r="2.2" fill="#6f93ad"/><circle cx="50" cy="26" r="2.2" fill="#6f93ad"/><circle cx="58" cy="28" r="2.2" fill="#6f93ad"/><text x="50" y="62" font-size="15" font-weight="900" text-anchor="middle" fill="#2a6fa8">NaCl</text><g fill="#fff" stroke="#9db4c4" stroke-width="1.5"><rect x="78" y="10" width="5" height="5"/><rect x="88" y="20" width="5" height="5"/><rect x="82" y="32" width="5" height="5"/><rect x="14" y="12" width="5" height="5"/><rect x="8" y="26" width="5" height="5"/></g>';},
+ pool:function(){return '<rect x="4" y="30" width="92" height="64" rx="8" fill="#e8e2d6" stroke="#bdb59f" stroke-width="2"/><rect x="12" y="40" width="76" height="46" rx="4" fill="#34b6ea" stroke="#fff" stroke-width="3"/><path d="M16 52 q6 -6 12 0 t12 0 t12 0 t12 0 t12 0" stroke="#fff" fill="none" stroke-width="2.6" opacity=".9"/><path d="M16 64 q6 -6 12 0 t12 0 t12 0 t12 0 t12 0" stroke="#fff" fill="none" stroke-width="2.6" opacity=".9"/><path d="M16 76 q6 -6 12 0 t12 0 t12 0 t12 0 t12 0" stroke="#fff" fill="none" stroke-width="2.6" opacity=".9"/><path d="M66 50 V26 Q66 18 74 18 Q82 18 82 26 V50" fill="none" stroke="#cfd8de" stroke-width="3.5" stroke-linecap="round"/><path d="M66 36 H82" stroke="#cfd8de" stroke-width="3"/><circle cx="26" cy="22" r="6" fill="#ffd0a0" stroke="#c98a55" stroke-width="1.5"/><path d="M20 28 H32 V34 H20Z" fill="#ff6b6b"/>';},
+ egg:function(){return '<path d="M14 52 C8 30 34 18 52 24 C74 16 94 30 88 54 C96 74 72 90 52 84 C32 92 8 76 14 52Z" fill="#fff" stroke="#b8c2cf" stroke-width="3"/><path d="M24 50 C22 38 38 30 50 33" fill="none" stroke="#e3ecf6" stroke-width="4" stroke-linecap="round"/><circle cx="52" cy="54" r="19" fill="#ffb81c" stroke="#e08a00" stroke-width="2.5"/><ellipse cx="45" cy="47" rx="6" ry="4" fill="#ffe08a"/><path d="M4 90 l7 -9 l7 9 l7 -9 l7 9 Q18 100 4 96Z" fill="#f3e6d3" stroke="#b9a58a" stroke-width="2"/>';},
+ thermo:function(){return '<g fill="none" stroke="#ff7043" stroke-width="3" stroke-linecap="round"><path d="M22 46 q-7 -8 0 -16 q7 -8 0 -16"/><path d="M78 46 q7 -8 0 -16 q-7 -8 0 -16"/></g><path d="M50 2 L56 12 L68 6 L64 18 L76 22 L64 28 L66 34 L50 28 L36 34 L38 26 L24 22 L36 18 L32 6 L44 12Z" fill="#ffd23f" stroke="#e07b00" stroke-width="2"/><rect x="40" y="24" width="20" height="58" rx="10" fill="#fff" stroke="#555" stroke-width="3"/><circle cx="50" cy="86" r="12" fill="#e53935" stroke="#555" stroke-width="3"/><rect x="46" y="22" width="8" height="64" rx="4" fill="#e53935"/><g stroke="#555" stroke-width="2"><path d="M62 38 H68"/><path d="M62 48 H68"/><path d="M62 58 H68"/><path d="M62 68 H68"/></g>';},
+ seesaw:function(){return '<path d="M50 60 L35 94 L65 94Z" fill="#a98558" stroke="#5a4326" stroke-width="3" stroke-linejoin="round"/><g><animateTransform attributeName="transform" type="rotate" values="-9 50 60;9 50 60;-9 50 60" dur="3.2s" repeatCount="indefinite"/><rect x="4" y="55" width="92" height="9" rx="4.5" fill="#ffb347" stroke="#c9741a" stroke-width="2.5"/><circle cx="16" cy="42" r="10" fill="#ff6b6b" stroke="#a02b2b" stroke-width="2"/><circle cx="84" cy="42" r="10" fill="#4aa6e8" stroke="#1f6fb0" stroke-width="2"/></g>';},
+ shower:function(){return '<path d="M18 96 V30 Q18 14 34 14 H64" fill="none" stroke="#9aa7b2" stroke-width="7" stroke-linecap="round"/><path d="M54 12 H88 L80 28 H62Z" fill="#c9d3dc" stroke="#6f7f8c" stroke-width="2.5" stroke-linejoin="round"/><g stroke="#4aa6e8" stroke-width="3.5" stroke-linecap="round"><path d="M64 34 v14"/><path d="M72 34 v22"/><path d="M80 34 v14"/><path d="M68 58 v10"/><path d="M76 64 v10"/></g><circle cx="18" cy="62" r="11" fill="#ffd23f" stroke="#c9741a" stroke-width="2.5"/><path d="M18 62 L24 55" stroke="#c9741a" stroke-width="3" stroke-linecap="round"/>';},
+ tank:function(){return '<rect x="6" y="14" width="88" height="76" rx="8" fill="#9adfff" stroke="#2a8bd1" stroke-width="4"/><path d="M6 22 q11 -7 22 0 t22 0 t22 0 t22 0" fill="none" stroke="#fff" stroke-width="2.5" opacity=".8"/><rect x="8" y="76" width="84" height="12" rx="4" fill="#f0d79a"/><g fill="#fff" stroke="#2a8bd1" opacity=".85"><circle cx="20" cy="40" r="4"/><circle cx="84" cy="52" r="3"/></g>'+cellSVG(50,54,18,true);},
+ drop:function(){return '<path d="M50 8 C50 8 20 46 20 66 A30 30 0 0 0 80 66 C80 46 50 8 50 8Z" fill="#4aa6e8" stroke="#1f6fb0" stroke-width="3"/><path d="M36 64 A15 15 0 0 0 48 80" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>';},
+ candy:function(){return '<path d="M8 38 L26 50 L26 70 L8 82 Z" fill="#ff8fb3" stroke="#c2456f" stroke-width="2.5" stroke-linejoin="round"/><path d="M92 38 L74 50 L74 70 L92 82 Z" fill="#ff8fb3" stroke="#c2456f" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="60" r="27" fill="#ff5c8a" stroke="#c2456f" stroke-width="3"/><path d="M32 52 Q50 36 68 52" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M34 68 Q50 80 66 68" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>';}
+};
 var SLIDES=[
-function(){return bar('#7b5ea7','O que é Meio Interno?',1)+
- '<g transform="translate(18,56)"><circle cx="42" cy="22" r="16" fill="#f1c9a0" stroke="#7b5ea7" stroke-width="2"/><rect x="18" y="42" width="48" height="66" rx="14" fill="#cdb8f0" stroke="#7b5ea7" stroke-width="2"/><rect x="10" y="48" width="12" height="52" rx="6" fill="#cdb8f0" stroke="#7b5ea7" stroke-width="2"/><rect x="62" y="48" width="12" height="52" rx="6" fill="#cdb8f0" stroke="#7b5ea7" stroke-width="2"/><rect x="24" y="106" width="14" height="52" rx="6" fill="#cdb8f0" stroke="#7b5ea7" stroke-width="2"/><rect x="46" y="106" width="14" height="52" rx="6" fill="#cdb8f0" stroke="#7b5ea7" stroke-width="2"/>'+
- '<g fill="#ffb347" stroke="#c9741a"><circle cx="34" cy="62" r="5"/><circle cx="50" cy="74" r="5"/><circle cx="36" cy="88" r="5"/><circle cx="52" cy="100" r="5"/><circle cx="32" cy="124" r="4"/><circle cx="52" cy="128" r="4"/></g></g>'+
- T(122,84,17,'≈ 100 trilhões de células','font-weight="700" fill="#2a2150"')+T(122,116,15,'Cada célula = uma unidade viva','fill="#333"')+T(122,148,15,'Todas precisam de um','fill="#333"')+T(122,168,15,'ambiente estável pra viver','fill="#333"')+
- '<rect x="122" y="188" width="262" height="40" rx="10" fill="#efe7ff" stroke="#7b5ea7"/>'+T(134,213,14,'Fisiologia = como o corpo funciona','fill="#4a3a63" font-weight="700"');},
-function(){return bar('#1f7fc4','A Célula no Aquário (LEC × LIC)',2)+
- '<rect x="12" y="52" width="190" height="186" rx="12" fill="#bfe9ff" stroke="#2a8bd1" stroke-width="3"/>'+T(107,72,12.5,'LEC = líquido de FORA','font-weight="800" fill="#145a8d" text-anchor="middle"')+
- '<circle cx="107" cy="152" r="52" fill="#ffe7a8" stroke="#e09f1f" stroke-width="3"/><circle cx="107" cy="152" r="14" fill="#a47bd6" stroke="#6b3fa8" stroke-width="2"/>'+T(107,125,12,'LIC = DENTRO','font-weight="800" fill="#8a5a00" text-anchor="middle"')+
- '<g fill="#fff" stroke="#2a8bd1" opacity=".8"><circle cx="34" cy="100" r="5"/><circle cx="26" cy="124" r="3"/><circle cx="178" cy="110" r="6"/><circle cx="170" cy="210" r="4"/></g>'+
- T(107,228,10.5,'Claude Bernard: “meio interno”','fill="#145a8d" text-anchor="middle" font-style="italic"')+
- T(214,64,11,'mEq/L (aprox.)','fill="#555"')+T(318,64,12,'LEC','font-weight="800" fill="#1f7fc4" text-anchor="middle"')+T(366,64,12,'LIC','font-weight="800" fill="#e09f1f" text-anchor="middle"')+
- [['Na⁺','142','10'],['K⁺','4','140'],['Cl⁻','108','4']].map(function(r,k){var y=90+k*28;return '<rect x="210" y="'+(y-18)+'" width="180" height="24" rx="6" fill="'+(k%2?'#eef6fc':'#f7f1e1')+'"/>'+T(220,y,16,r[0],'font-weight="800" fill="#333"')+T(318,y,16,r[1],'fill="#1f7fc4" font-weight="700" text-anchor="middle"')+T(366,y,16,r[2],'fill="#c47a0a" font-weight="700" text-anchor="middle"');}).join('')+
- T(214,182,12.5,'Água ≈ 60% do peso do corpo','font-weight="700" fill="#333"')+'<rect x="214" y="190" width="108" height="17" rx="4" fill="#f0b73c"/><rect x="322" y="190" width="60" height="17" rx="4" fill="#4aa6e8"/>'+
- T(268,202,10,'LIC ≈ 40%','text-anchor="middle" fill="#4a3000" font-weight="700"')+T(352,202,10,'LEC ≈ 20%','text-anchor="middle" fill="#fff" font-weight="700"')+
- T(214,226,11.5,'LEC = plasma + líquido','fill="#145a8d" font-weight="700"')+T(214,241,11.5,'entre as células (intersticial)','fill="#145a8d"');},
-function(){return bar('#2e9e57','Homeostase = Equilíbrio Dinâmico',3)+
- '<rect x="20" y="86" width="360" height="62" fill="#c9f0d6" stroke="#2e9e57" stroke-dasharray="5 4"/><path d="M20 117 L380 117" stroke="#2e9e57" stroke-width="2" stroke-dasharray="3 4"/>'+T(26,80,11.5,'faixa normal (quase constante)','fill="#1c6b3a" font-weight="700"')+
- '<path d="M20 117 Q45 76 70 117 T120 117 T170 117 T220 117 T270 117 T320 117 T370 117" fill="none" stroke="#d3382c" stroke-width="3.5"/>'+
- T(210,170,13.5,'Sobe? O corpo desce. Desce? O corpo sobe.','text-anchor="middle" fill="#333" font-weight="700"')+
- '<rect x="26" y="182" width="170" height="52" rx="10" fill="#ecf8f0" stroke="#2e9e57"/>'+T(36,203,12.5,'Não é ficar parado:','fill="#1c6b3a" font-weight="800"')+T(36,222,12.5,'é voltar o tempo todo','fill="#1c6b3a"')+
- '<rect x="204" y="182" width="172" height="52" rx="10" fill="#fff3d6" stroke="#e0a21f"/>'+T(214,203,12.5,'Walter Cannon (séc. XX)','fill="#7a5200" font-weight="800"')+T(214,222,12.5,'deu o nome “homeostase”','fill="#7a5200"');},
-function(){return bar('#c4372b','Quando quebra? Doença',4)+
- '<rect x="20" y="62" width="360" height="40" fill="#ffd9d4"/><rect x="20" y="136" width="360" height="40" fill="#ffd9d4"/><rect x="20" y="102" width="360" height="34" fill="#c9f0d6" stroke="#2e9e57" stroke-dasharray="5 4"/>'+
- T(26,126,11,'faixa normal','fill="#1c6b3a" font-weight="700"')+
- '<path d="M20 119 Q40 112 60 119 T100 119 Q125 94 150 119 T200 119 Q235 76 265 119 T320 119 Q350 68 380 90" fill="none" stroke="#d3382c" stroke-width="3.5"/>'+
- T(326,78,22,'⚠','fill="#c4372b"')+
- T(200,198,14,'Doença = distúrbio da homeostase','text-anchor="middle" font-weight="800" fill="#7a1f17"')+
- T(200,218,12.5,'Se for grave, pode levar à morte','text-anchor="middle" fill="#333"')+
- T(200,238,12,'ex.: temperatura · glicose · sal e água','text-anchor="middle" fill="#555" font-style="italic"');},
-function(){return bar('#e0731c','Resumo da Cena 1',5)+
- [['1','Células vivem no LEC','= o “meio interno”','#1f7fc4'],['2','Homeostase = manter o meio interno','quase constante (Cannon)','#2e9e57'],['3','Falhou? Doença','(grave → morte)','#c4372b']].map(function(r,k){var y=54+k*50;return '<rect x="16" y="'+y+'" width="368" height="42" rx="10" fill="#fff" stroke="'+r[3]+'" stroke-width="2.5"/><circle cx="38" cy="'+(y+21)+'" r="14" fill="'+r[3]+'"/>'+T(38,y+27,17,r[0],'text-anchor="middle" fill="#fff" font-weight="800"')+T(62,y+19,14.5,r[1],'font-weight="800" fill="#222"')+T(62,y+35,12.5,r[2],'fill="#555"');}).join('')+
- '<rect x="16" y="208" width="368" height="30" rx="8" fill="#f3f0e6"/>'+T(200,228,12.5,'Próximo: Compartimentos de líquido ▸ (em breve)','text-anchor="middle" fill="#666"');}
+/* 1 — Corpo = 100 trilhões de células */
+function(){
+ var cols=['#ff7a7a','#ffb347','#7fd18b','#5ec8f2','#c29bff','#ff8fd0'],cells='';
+ [[50,70],[40,100],[64,98],[34,128],[70,130],[52,124],[46,160],[70,180],[34,184],[52,200],[72,78],[28,104],[52,86],[44,146],[64,156],[42,206],[66,208],[22,120],[78,118]].forEach(function(p,k){
+  cells+='<circle class="pl" style="animation-delay:'+(k%6)*.25+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(4+k%3)+'" fill="'+cols[k%6]+'" stroke="#fff" stroke-width="1.2"/>';});
+ return bar('#7b5ea7','Corpo = 100 trilhões de células',1)+
+ '<g transform="translate(8,4)"><circle cx="52" cy="62" r="17" fill="#f6d9c3" stroke="#7b5ea7" stroke-width="2.5"/><rect x="26" y="78" width="52" height="82" rx="18" fill="#e4d6fa" stroke="#7b5ea7" stroke-width="2.5"/><rect x="10" y="84" width="16" height="64" rx="8" fill="#e4d6fa" stroke="#7b5ea7" stroke-width="2.5"/><rect x="78" y="84" width="16" height="64" rx="8" fill="#e4d6fa" stroke="#7b5ea7" stroke-width="2.5"/><rect x="30" y="152" width="19" height="70" rx="9" fill="#e4d6fa" stroke="#7b5ea7" stroke-width="2.5"/><rect x="55" y="152" width="19" height="70" rx="9" fill="#e4d6fa" stroke="#7b5ea7" stroke-width="2.5"/>'+cells+'</g>'+
+ '<path d="M96 120 L136 112 M96 150 L136 162" stroke="#7b5ea7" stroke-width="2" stroke-dasharray="4 4"/>'+
+ '<g><circle cx="178" cy="136" r="48" fill="#fff6dc" stroke="#7b5ea7" stroke-width="4"/>'+cellSVG(178,136,34,true)+'</g><path d="M146 172 L130 190" stroke="#7b5ea7" stroke-width="7" stroke-linecap="round" transform="translate(70,-30)"/>'+
+ T(238,78,21,'≈ 100 trilhões','font-weight="900" fill="#2a2150"')+T(238,100,17,'de células','font-weight="800" fill="#2a2150"')+
+ T(238,128,13.5,'Cada célula =','fill="#333"')+T(238,146,14,'uma unidade viva','fill="#7b5ea7" font-weight="800"')+
+ T(238,174,13,'Todas precisam de um','fill="#333"')+T(238,191,13,'ambiente estável','fill="#333" font-weight="700"')+
+ '<rect x="14" y="222" width="372" height="22" rx="8" fill="#efe7ff" stroke="#7b5ea7"/>'+T(200,238,14,'Fisiologia = como o corpo funciona','fill="#4a3a63" font-weight="800" text-anchor="middle"');
+},
+/* 2 — Aquário: LEC × LIC */
+function(){
+ var bub='';
+ [[40,200,3,3.2],[62,190,4,4.4],[200,205,3.5,3.8],[222,196,2.5,5],[150,215,3,4.2],[96,210,2.5,3.6]].forEach(function(b,k){
+  bub+='<circle cx="'+b[0]+'" cy="'+b[1]+'" r="'+b[2]+'" fill="#fff" stroke="#2a8bd1" opacity=".85"><animate attributeName="cy" values="'+b[1]+';78" dur="'+b[3]+'s" begin="'+(k*.5)+'s" repeatCount="indefinite"/></circle>';});
+ return bar('#1f7fc4','A Célula no Aquário',2)+
+ '<defs><linearGradient id="aqw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9ecff"/><stop offset="1" stop-color="#4aa6e8"/></linearGradient></defs>'+
+ '<rect x="10" y="54" width="244" height="188" rx="14" fill="url(#aqw)" stroke="#2a8bd1" stroke-width="5"/>'+
+ '<path d="M14 72 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>'+
+ '<path d="M14 222 Q130 206 250 222 L250 236 Q250 240 244 240 L20 240 Q14 240 14 236Z" fill="#f0d79a" stroke="#d1b36a" stroke-width="2"/><circle cx="40" cy="228" r="4" fill="#d1b36a"/><circle cx="210" cy="230" r="5" fill="#c8a45a"/><circle cx="170" cy="227" r="3" fill="#d1b36a"/>'+
+ '<g stroke="#2e9e57" stroke-width="5" fill="none" stroke-linecap="round"><path d="M28 224 q-8 -26 0 -46 q8 -16 0 -34"/><path d="M40 224 q8 -22 0 -38"/><path d="M234 224 q8 -26 0 -44 q-8 -16 0 -30"/></g>'+bub+
+ '<g><animateTransform attributeName="transform" type="translate" values="0,0;6,-5;0,0;-6,4;0,0" dur="5s" repeatCount="indefinite"/><path d="M178 146 L196 134 L196 158Z" fill="#ffd28a" stroke="#e09f1f" stroke-width="2.5" stroke-linejoin="round" transform="translate(-6,0)"/>'+cellSVG(132,146,48,true)+'</g>'+
+ '<rect x="20" y="82" width="64" height="22" rx="11" fill="#1f7fc4" stroke="#fff" stroke-width="2"/>'+T(52,98,14,'LEC','fill="#fff" font-weight="900" text-anchor="middle"')+
+ '<rect x="98" y="182" width="68" height="22" rx="11" fill="#e09f1f" stroke="#fff" stroke-width="2"/>'+T(132,198,14,'LIC','fill="#fff" font-weight="900" text-anchor="middle"')+
+ '<g><circle cx="326" cy="92" r="30" fill="#ffd96a" stroke="#c9902a" stroke-width="3"/><circle cx="326" cy="92" r="24" fill="none" stroke="#c9902a" stroke-width="1.5" stroke-dasharray="3 3"/></g>'+T(326,88,12,'Claude','fill="#6b4a00" font-weight="900" text-anchor="middle"')+T(326,102,12,'Bernard','fill="#6b4a00" font-weight="900" text-anchor="middle"')+
+ T(326,138,12.5,'“meio interno”','fill="#145a8d" font-weight="800" text-anchor="middle" font-style="italic"')+
+ '<rect x="264" y="148" width="128" height="40" rx="10" fill="#e1f3ff" stroke="#1f7fc4" stroke-width="2"/>'+T(272,164,12.5,'LEC = água de FORA','fill="#145a8d" font-weight="800"')+T(272,180,10.5,'(plasma + entre células)','fill="#145a8d"')+
+ '<rect x="264" y="194" width="128" height="40" rx="10" fill="#fff0cc" stroke="#e09f1f" stroke-width="2"/>'+T(272,210,12.5,'LIC = DENTRO','fill="#7a5200" font-weight="800"')+T(272,226,10.5,'da célula (citoplasma)','fill="#7a5200"');
+},
+/* 3 — Associações visuais */
+function(){
+ var C=[
+  {i:'salt',x:10,y:48,sym:'Na⁺',val:'142 mEq/L',tag:'FORA · LEC',nm:'= saleiro',c:'#1f7fc4',bg:'#e1f3ff'},
+  {i:'pool',x:204,y:48,sym:'Cl⁻',val:'108 mEq/L',tag:'FORA · LEC',nm:'= piscina',c:'#1f7fc4',bg:'#e1f3ff'},
+  {i:'banana',x:10,y:130,sym:'K⁺',val:'140 mEq/L',tag:'DENTRO · LIC',nm:'= banana',c:'#c47a0a',bg:'#fff0cc'},
+  {i:'egg',x:204,y:130,sym:'Albumina',val:'',tag:'DENTRO · LIC',nm:'= clara de ovo',c:'#c47a0a',bg:'#fff0cc'}
+ ],o='';
+ C.forEach(function(k,j){
+  o+='<g class="rv" style="animation-delay:'+(.15+j*.55)+'s"><rect x="'+k.x+'" y="'+k.y+'" width="186" height="76" rx="12" fill="'+k.bg+'" stroke="'+k.c+'" stroke-width="3"/>'+ic(k.i,k.x+6,k.y+6,64)+
+  T(k.x+76,k.y+28,k.val?24:19,k.sym,'font-weight="900" fill="#222"')+(k.val?T(k.x+122,k.y+27,11,k.val,'font-weight="700" fill="'+k.c+'"'):'')+
+  T(k.x+76,k.y+45,13.5,k.nm,'font-weight="800" fill="'+k.c+'"')+
+  '<rect x="'+(k.x+74)+'" y="'+(k.y+51)+'" width="106" height="18" rx="9" fill="'+k.c+'"/>'+T(k.x+127,k.y+64,11.5,k.tag,'font-weight="800" fill="#fff" text-anchor="middle"')+'</g>';
+ });
+ return bar('#2a8bd1','FORA (LEC) × DENTRO (LIC)',3)+o+
+ '<rect x="10" y="214" width="380" height="28" rx="8" fill="#f3f0e6"/><rect x="12" y="216" width="248" height="24" rx="6" fill="#f0b73c"/><rect x="262" y="216" width="126" height="24" rx="6" fill="#4aa6e8"/>'+
+ T(136,233,12.5,'Água ≈ 60% do corpo · LIC ≈ 40%','text-anchor="middle" fill="#4a3000" font-weight="800"')+T(325,233,12.5,'LEC ≈ 20%','text-anchor="middle" fill="#fff" font-weight="800"');
+},
+/* 4 — Homeostase */
+function(){
+ return bar('#2e9e57','Homeostase = Equilíbrio Dinâmico',4)+
+ '<rect x="10" y="50" width="190" height="126" rx="12" fill="#ecf8f0" stroke="#2e9e57" stroke-width="2.5"/>'+
+ ic('seesaw',14,56,100)+ic('shower',112,60,80)+
+ T(64,170,12.5,'Gangorra','text-anchor="middle" fill="#1c6b3a" font-weight="800"')+T(152,170,12.5,'Chuveiro','text-anchor="middle" fill="#1c6b3a" font-weight="800"')+
+ '<rect x="208" y="50" width="182" height="126" rx="12" fill="#fff" stroke="#2e9e57" stroke-width="2.5"/>'+
+ '<rect x="214" y="84" width="170" height="52" fill="#c9f0d6" stroke="#2e9e57" stroke-dasharray="5 4"/><path d="M214 110 H384" stroke="#2e9e57" stroke-width="1.5" stroke-dasharray="3 4"/>'+
+ '<path d="M214 110 Q228 78 242 110 T270 110 Q284 140 298 110 T326 110 Q340 80 354 110 T384 110" fill="none" stroke="#d3382c" stroke-width="3.5"/>'+
+ T(299,76,11.5,'valor do corpo (temp., glicose)','text-anchor="middle" fill="#555" font-weight="700"')+T(299,152,12.5,'faixa normal','text-anchor="middle" fill="#1c6b3a" font-weight="800"')+T(299,168,11.5,'quase constante','text-anchor="middle" fill="#333"')+
+ '<rect x="10" y="184" width="380" height="26" rx="10" fill="#2e9e57"/>'+T(200,203,14.5,'Sobe? O corpo desce. Desce? O corpo sobe.','text-anchor="middle" fill="#fff" font-weight="800"')+
+ '<rect x="10" y="216" width="170" height="28" rx="10" fill="#ecf8f0" stroke="#2e9e57"/>'+T(95,235,11.5,'Não é parar: é voltar sempre','text-anchor="middle" fill="#1c6b3a" font-weight="800"')+
+ '<circle cx="214" cy="230" r="14" fill="#ffd96a" stroke="#c9902a" stroke-width="2.5"/>'+T(214,235,13,'★','text-anchor="middle" fill="#6b4a00" font-weight="900"')+
+ '<rect x="190" y="216" width="200" height="28" rx="14" fill="#fff3d6" stroke="#e0a21f" stroke-width="2"/>'+T(298,235,11.5,'Walter Cannon: “homeostase”','text-anchor="middle" fill="#7a5200" font-weight="800"');
+},
+/* 5 — Doença */
+function(){
+ var rows=[['thermo','Temperatura','↑ febre',90,'#e53935'],['candy','Glicose (açúcar)','↑ alta',90,'#ff5c8a'],['drop','Sal e água','⇅ alterado',10,'#1f6fb0']],o='';
+ rows.forEach(function(r,k){var y=54+k*52;
+  o+='<rect x="150" y="'+y+'" width="240" height="46" rx="10" fill="#fff" stroke="#c4372b" stroke-width="2"/>'+ic(r[0],156,y+3,40)+
+  T(200,y+18,13.5,r[1],'font-weight="800" fill="#222"')+
+  '<rect x="200" y="'+(y+26)+'" width="120" height="10" rx="5" fill="#eee" stroke="#bbb"/><rect x="236" y="'+(y+26)+'" width="48" height="10" fill="#9ee0b0"/>'+
+  '<circle class="pl" cx="'+(200+r[3]*1.2)+'" cy="'+(y+31)+'" r="7" fill="#d3382c" stroke="#fff" stroke-width="2"/>'+
+  T(326,y+35,11.5,r[2],'font-weight="800" fill="#c4372b"');});
+ return bar('#c4372b','Quando quebra? Doença',5)+
+ '<rect x="10" y="50" width="130" height="152" rx="12" fill="#fff0ee" stroke="#c4372b" stroke-width="2.5"/>'+ic('thermo',14,56,122)+
+ T(75,194,11.5,'fora da faixa normal','text-anchor="middle" fill="#7a1f17" font-weight="800"')+o+
+ '<rect x="10" y="208" width="380" height="36" rx="10" fill="#c4372b"/>'+T(26,232,24,'⚠','fill="#ffd23f"')+T(220,224,14.5,'Doença = distúrbio da homeostase','text-anchor="middle" fill="#fff" font-weight="900"')+T(220,239,12,'Se for grave, pode levar à morte','text-anchor="middle" fill="#ffe3df"');
+},
+/* 6 — Resumo visual */
+function(){
+ var A=[['tank','Células vivem no','LEC = aquário','#1f7fc4',10],['seesaw','Equilíbrio dinâmico','= HOMEOSTASE','#2e9e57',140],['thermo','Falhou?','= DOENÇA','#c4372b',270]],B=[['banana','K⁺ dentro','#c47a0a'],['salt','Na⁺ fora','#1f7fc4'],['pool','Cl⁻ fora','#1f7fc4'],['egg','Proteínas','#c47a0a']],o='';
+ A.forEach(function(a){o+='<rect x="'+a[4]+'" y="48" width="120" height="96" rx="12" fill="#fff" stroke="'+a[3]+'" stroke-width="3"/>'+ic(a[0],a[4]+28,50,64)+T(a[4]+60,124,11.5,a[1],'text-anchor="middle" fill="#333" font-weight="700"')+T(a[4]+60,138,12.5,a[2],'text-anchor="middle" fill="'+a[3]+'" font-weight="900"');});
+ B.forEach(function(b,k){var x=10+k*96;o+='<rect x="'+x+'" y="152" width="88" height="62" rx="10" fill="#fff" stroke="'+b[2]+'" stroke-width="2.5"/>'+ic(b[0],x+22,154,42)+T(x+44,208,12,b[1],'text-anchor="middle" fill="'+b[2]+'" font-weight="800"');});
+ return bar('#e0731c','Resumo visual da Cena 1',6)+o+
+ '<rect x="10" y="220" width="380" height="24" rx="8" fill="#f3f0e6"/>'+T(200,237,12.5,'Próximo: Compartimentos de líquido ▸ (em breve)','text-anchor="middle" fill="#666"');
+}
 ];
 function showSlide(n){
   if(n===ST.slide && $('#screen').firstChild) return;
   ST.slide=n;
   var s=SLIDES[n-1](); var el=$('#screen');
-  el.innerHTML='<svg class="slide anim" viewBox="0 0 400 250" font-family="system-ui,Segoe UI,Arial,sans-serif" role="img" aria-label="Slide '+n+' de 5: '+DATA.slides[n-1].title+'">'+s+'</svg>';
+  el.innerHTML='<svg class="slide anim" viewBox="0 0 400 250" font-family="system-ui,Segoe UI,Arial,sans-serif" role="img" aria-label="Slide '+n+' de '+NSL+': '+DATA.slides[n-1].title+'">'+s+'</svg>';
 }
 
 /* ---------- RENDER ---------- */
@@ -942,7 +1037,7 @@ function renderTiles(speaker,faceOverride){
 }
 function placeBubble(speaker,line){
   var b=$('#bubble'), c=CH[speaker]; b.style.setProperty('--c',c.color);
-  b.innerHTML='<span class="who">'+c.name+' · '+c.role+'</span>'+(line.note?'<span class="note">('+line.note+')</span>':'')+'<span id="btxt">'+line.text.replace(/</g,'<')+'</span><i class="tail down" id="tail"></i>';
+  b.innerHTML='<span class="who">'+c.name+' · '+c.role+'</span>'+(line.note?'<span class="note">('+line.note+')</span>':'')+'<span id="btxt">'+line.text.replace(/</g,'&lt;')+'</span><i class="tail down" id="tail"></i>';
   requestAnimationFrame(function(){
     var tl=$('#tail'), t=$('#t-'+speaker); if(!tl||!t) return;
     var br=b.getBoundingClientRect(), tr=t.getBoundingClientRect();
@@ -963,29 +1058,59 @@ function setStat(kind,line){
   $('#astat').textContent=m[kind]||'';
 }
 
-/* ---------- AUDIO (lazy, on demand) ---------- */
-function stopAudio(){ if(AUD.cur){try{AUD.cur.pause();}catch(e){} AUD.cur.onended=null;} AUD.cur=null; }
+/* ---------- AUDIO (lazy, on demand; 1 elemento <audio> reutilizado = desbloqueado 1x no toque, vale no iOS/Android/desktop) ---------- */
+var AEL=new Audio(); AEL.preload='auto'; AEL.setAttribute('playsinline',''); AEL.setAttribute('webkit-playsinline','');
+AUD.blob={}; AUD.pend={}; AUD.nob64=false; AUD.unlocked=false;
+function setWave(on){var s=$('#stage'); if(s) s.classList.toggle('aplay',!!on);}
+function cur(l){return l && AEL.dataset.id===l.id;}
+function stopAudio(){ AUD.curId=null; AUD.cur=null; AUD.line=null; AEL.dataset.id=''; try{AEL.pause();}catch(e){} setWave(false); }
+/* iOS/Android: o PRIMEIRO toque (Começar a aula) toca um silêncio curtinho neste mesmo <audio>; depois ele pode trocar de fala sozinho. */
+function unlockAudio(){
+  if(AUD.unlocked) return; AUD.unlocked=true;
+  try{ AEL.dataset.id=''; AEL.src='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA'; var p=AEL.play(); if(p&&p.catch) p.catch(function(){ AUD.unlocked=false; }); }catch(e){ AUD.unlocked=false; }
+}
+AEL.addEventListener('playing',function(){ var l=AUD.line; if(!cur(l)) return; AUD.loaded[l.id]=true; setWave(true); setStat('playing',l); });
+AEL.addEventListener('waiting',function(){ var l=AUD.line; if(cur(l)){setWave(false);setStat('loading',l);} });
+AEL.addEventListener('pause',function(){ setWave(false); });
+AEL.addEventListener('ended',function(){ var l=AUD.line; if(!cur(l)) return; setWave(false); AUD.line=null; AUD.cur=null; AEL.dataset.id=''; setStat('done',l); afterAudio(l,false); });
+AEL.addEventListener('error',function(){ var l=AUD.line; if(!cur(l)) return; AUD.missing[l.id]=true; AUD.line=null; AUD.cur=null; setWave(false); setStat('missing',l); afterAudio(l,true); });
+/* O áudio é publicado como texto base64 (audio/<id>.mp3.b64) e decodificado aqui num Blob audio/mpeg; se não existir, tenta o .mp3 direto. */
+function fetchBlob(line){
+  if(AUD.blob[line.id]) return Promise.resolve(AUD.blob[line.id]);
+  if(AUD.pend[line.id]) return AUD.pend[line.id];
+  var pr=fetch(line.audio+'.b64').then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.text(); }).then(function(t){
+    var bin=atob(t.replace(/\s+/g,'')), n=bin.length, u=new Uint8Array(n);
+    for(var i=0;i<n;i++) u[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'})); AUD.blob[line.id]=url; return url;
+  });
+  AUD.pend[line.id]=pr; pr.catch(function(){ delete AUD.pend[line.id]; AUD.nob64=true; });
+  return pr;
+}
+function prefetchNext(){
+  var nx=BEATS[ST.i+1]; if(!nx||!nx.audio||AUD.nob64||!ST.sound) return;
+  fetchBlob(nx).catch(function(){});
+}
+function startPlay(line,src){
+  if(AUD.line!==line) return;
+  AEL.dataset.id=line.id; AEL.src=src;
+  var p; try{p=AEL.play();}catch(e){p=null;}
+  if(p&&p.then){p.catch(function(err){
+    if(AUD.line!==line) return;
+    if(err&&err.name==='NotAllowedError'){setStat('tap',line);}
+    else if(err&&err.name==='AbortError'){/* interrompido pela próxima fala */}
+    else {AUD.missing[line.id]=true; AUD.line=null; setStat('missing',line); afterAudio(line,true);}
+  });}
+}
 function playLine(line,manual){
   stopAudio(); clearTimeout(ST.timer);
   if(!line.audio){setStat('missing',line);return afterAudio(line,true);}
   if(!ST.sound && !manual){setStat('mute',line);return afterAudio(line,true);}
   if(AUD.missing[line.id]){setStat('missing',line);return afterAudio(line,true);}
-  var a=AUD.cache[line.id];
-  if(!a){
-    a=new Audio(line.audio); a.preload='auto'; AUD.cache[line.id]=a;
-    a.addEventListener('error',function(){AUD.missing[line.id]=true; if(AUD.curId===line.id){setStat('missing',line);afterAudio(line,true);} });
-    a.addEventListener('canplaythrough',function(){AUD.loaded[line.id]=true;},{once:true});
-  }
-  AUD.cur=a; AUD.curId=line.id;
-  try{a.currentTime=0;}catch(e){}
+  AUD.line=line; AUD.curId=line.id; AUD.cur=AEL; AUD.cache[line.id]=true;
   setStat('loading',line);
-  a.onended=function(){ if(AUD.curId===line.id){setStat('done',line);afterAudio(line,false);} };
-  var p; try{p=a.play();}catch(e){p=null;}
-  if(p&&p.then){p.then(function(){ if(AUD.curId===line.id && !AUD.missing[line.id]) setStat('playing',line); }).catch(function(err){
-    if(err&&err.name==='NotAllowedError'){setStat('tap',line);}
-    else if(err&&err.name==='AbortError'){/* interrupted by next line */}
-    else {AUD.missing[line.id]=true; if(AUD.curId===line.id){setStat('missing',line);afterAudio(line,true);} }
-  });}
+  if(AUD.nob64) startPlay(line,line.audio);
+  else fetchBlob(line).then(function(url){ startPlay(line,url); },function(){ startPlay(line,line.audio); });
+  prefetchNext();
 }
 function afterAudio(line,noAudio){
   if(!ST.auto || ST.mode!=='next') return;
@@ -1045,10 +1170,10 @@ function renderPanel(){
   } else h=ctrlRow();
   P.innerHTML=h;
   P.querySelectorAll('button.opt').forEach(function(x){x.onclick=function(){choose(+x.getAttribute('data-k'));};});
-  var bn=$('#bNext'); if(bn) bn.onclick=next;
+  var bn=$('#bNext'); if(bn) bn.onclick=function(){unlockAudio();next();};
   var br=$('#bRep'); if(br) br.onclick=function(){ if(ST.cur) playLine(ST.cur,true); };
-  var ba=$('#bAuto'); if(ba) ba.onclick=function(){ST.auto=!ST.auto; ba.classList.toggle('on',ST.auto); if(ST.auto&&ST.mode==='next') afterAudio(ST.cur,!AUD.cur||AUD.cur.paused);};
-  var bs=$('#bSnd'); if(bs) bs.onclick=function(){ST.sound=!ST.sound; bs.textContent=ST.sound?'🔊':'🔇'; bs.classList.toggle('on',!ST.sound); if(!ST.sound){stopAudio();setStat('mute',ST.cur);} };
+  var ba=$('#bAuto'); if(ba) ba.onclick=function(){ST.auto=!ST.auto; ba.classList.toggle('on',ST.auto); if(ST.auto&&ST.mode==='next') afterAudio(ST.cur,!AUD.line);};
+  var bs=$('#bSnd'); if(bs) bs.onclick=function(){ST.sound=!ST.sound; bs.textContent=ST.sound?'🔊':'🔇'; bs.classList.toggle('on',!ST.sound); if(!ST.sound){stopAudio();setStat('mute',ST.cur);} else if(ST.cur){playLine(ST.cur,true);} };
 }
 function ctrlRow(){
   var last=(ST.i===BEATS.length-1 && !(ST.branch&&ST.branch.length));
@@ -1083,7 +1208,7 @@ function restart(){
 
 /* ---------- WIRING ---------- */
 $('#cast').innerHTML=ORDER.map(function(k){var c=CH[k];return '<div style="background:'+c.bg+';border:2px solid '+c.color+'"><b style="color:'+c.color+';filter:brightness(1.3)">'+c.name+'</b><br>'+c.role+'</div>';}).join('');
-$('#bStart').onclick=function(){$('#ovStart').classList.remove('on'); ST.sound=true; restart();};
+$('#bStart').onclick=function(){unlockAudio(); $('#ovStart').classList.remove('on'); ST.sound=true; restart();};
 $('#bStartMute').onclick=function(){$('#ovStart').classList.remove('on'); ST.sound=false; restart();};
 $('#bMap').onclick=function(){$('#chaps').innerHTML=chapHTML(); $('#ovMap').classList.add('on');};
 $('#bMapClose').onclick=function(){$('#ovMap').classList.remove('on');};
