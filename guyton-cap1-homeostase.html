@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,">
-<title>Guyton Cap. 1 · Cena 1: Homeostase (protótipo)</title>
+<title>Guyton Cap. 1 · Homeostase · v3 completo</title>
+<meta name="guyton-version" content="v3-completo">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#171a24;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -98,15 +99,133 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
 @media (max-width:819px){ .bubble{font-size:clamp(14px,min(5vw,2.7dvh),21px)} .tile .rl{display:none} .screen{max-height:31dvh} .screen svg.slide{width:auto;height:100%;max-width:100%} }
 @media (max-height:640px) and (max-width:819px){ .tile svg.head{height:clamp(46px,10dvh,80px)} .bubble{min-height:60px} }
 </style>
+<style>/* ===== v3: XP, toolbar, overlays ===== */
+header .xp{display:flex;align-items:center;gap:5px;flex:0 0 auto;font-size:11px;font-weight:800;color:#ffd23f;white-space:nowrap}
+header .xp .xb{width:64px;height:8px;background:#333a4e;border-radius:6px;overflow:hidden}
+header .xp .xb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7dffa0,#2ec4b6);transition:width .4s}
+header .prog{flex:0 0 52px}
+.tools{flex:0 0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.tools button{min-height:34px;padding:2px 0;border-radius:9px;font-size:11px;font-weight:800;line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#2c3550;border:2px solid transparent}
+.tools button b{font-size:16px;line-height:1}
+.tools button.hot{border-color:#ffd23f;animation:hot 1s ease-in-out infinite alternate}
+@keyframes hot{from{box-shadow:0 0 0 0 rgba(255,210,63,.0)}to{box-shadow:0 0 0 4px rgba(255,210,63,.45)}}
+.tools .t-cat{background:#5a3a8a}.tools .t-tm{background:#1f5f8a}.tools .t-game{background:#2e7d3c}.tools .t-cards{background:#a8561a}.tools .t-vid{background:#b3263a}.tools .t-gy{background:#6b5a1f}
+.xpop{position:fixed;left:50%;top:44px;transform:translateX(-50%);background:#2fa84f;color:#fff;font-weight:900;padding:4px 12px;border-radius:20px;z-index:40;animation:xpop 1.3s ease-out forwards;pointer-events:none;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+@keyframes xpop{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-24px)}}
+#ov3{position:fixed;inset:0;z-index:20;background:rgba(9,10,18,.93);display:none;align-items:center;justify-content:center;padding:max(6px,env(safe-area-inset-top)) 6px max(6px,env(safe-area-inset-bottom))}
+#ov3.on{display:flex}
+.x3{width:min(780px,100%);height:100%;max-height:760px;background:#fffdf2;color:#1b1d29;border-radius:18px;border:4px solid var(--xc,#7b5ea7);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6);animation:x3in .35s ease-out}
+@keyframes x3in{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}
+.x3h{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:var(--xc,#7b5ea7);color:#fff;padding:6px 8px 6px 12px;font-weight:900;font-size:clamp(14px,2.3dvh,19px)}
+.x3h .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x3h button{min-height:32px;width:34px;padding:0;background:rgba(0,0,0,.25);font-size:16px}
+.x3h .tabs{display:flex;gap:4px}
+.x3h .tabs button{width:auto;padding:0 8px;font-size:12px;font-weight:800}
+.x3h .tabs button.sel{background:#ffd23f;color:#222}
+.x3b{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:6px;padding:8px;overflow:hidden}
+.x3f{flex:0 0 auto;display:flex;gap:6px;padding:6px 8px 8px}
+.x3f button{flex:1;min-height:44px;font-weight:800;font-size:clamp(14px,2.1dvh,17px);background:#3a4260}
+.x3f button.go{background:#2fa84f;flex:2}
+.x3f button.ic{flex:0 0 48px}
+.x3 .fill{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center}
+.x3 .fill svg{height:100%;width:100%;max-width:100%;display:block}
+.x3 .say{background:#fff;border:3px solid var(--xc);border-radius:14px;padding:7px 10px;font-size:clamp(13px,2.15dvh,18px);line-height:1.3;position:relative}
+.x3 .say b.w{display:block;color:var(--xc);font-size:.78em;text-transform:uppercase;letter-spacing:.03em}
+.x3 .colaz{background:#ffe45c;border:3px dashed #c99a00;border-radius:12px;padding:6px 10px;font-weight:900;font-size:clamp(13px,2.2dvh,19px);text-align:center;transform:rotate(-1deg)}
+.xw{display:none;gap:2px;height:18px;align-items:flex-end;margin-left:6px;vertical-align:middle}
+.xw i{display:block;width:3px;height:4px;background:#2fa84f;border-radius:2px;animation:wv .6s ease-in-out infinite alternate}
+.xw i:nth-child(2){animation-delay:.15s}.xw i:nth-child(3){animation-delay:.3s}.xw i:nth-child(4){animation-delay:.1s}
+.x3.xplay .xw{display:inline-flex}
+.x3.xplay .talker{animation:bob .5s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.row2{display:flex;gap:8px;min-height:0;align-items:stretch}
+.row2 .av{flex:0 0 auto;height:100%;display:flex;align-items:flex-end}
+.row2 .av svg{height:100%;width:auto}
+/* game */
+.gitem{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border:3px solid #ddd;border-radius:16px;padding:6px}
+.gitem svg{flex:1 1 0;min-height:0;height:100%;max-height:220px;width:auto}
+.gitem .nm{font-weight:900;font-size:clamp(17px,3dvh,26px);text-align:center}
+.gbtns{display:flex;gap:8px}
+.gbtns button{flex:1;min-height:clamp(52px,9dvh,78px);font-size:clamp(15px,2.5dvh,21px);font-weight:900;border-radius:14px;line-height:1.1}
+.gbtns .out{background:#1f7fc4}.gbtns .in{background:#d9820f}
+.gbtns button.ok{outline:5px solid #2fa84f}.gbtns button.bad{outline:5px solid #e53935;opacity:.8}
+.gres{border-radius:12px;padding:7px 10px;font-size:clamp(13px,2.1dvh,17px);line-height:1.3;font-weight:600}
+.gres.ok{background:#dff7e5;border:3px solid #2fa84f}.gres.bad{background:#ffe3df;border:3px solid #e53935}
+.ghud{display:flex;justify-content:space-between;font-weight:900;font-size:13px;color:#555}
+.ghud .cb{color:#e0731c}
+/* flashcards */
+.fc{flex:1 1 0;min-height:0;perspective:1200px;cursor:pointer}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .fa,.fc .fb2{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;text-align:center;overflow:hidden}
+.fc .fa{background:linear-gradient(145deg,#7b5ea7,#4a3a8a);color:#fff;border:4px solid #c9b6ff}
+.fc .fb2{background:#fff;border:4px solid #2fa84f;transform:rotateY(180deg)}
+.fc .q{font-size:clamp(17px,3.2dvh,27px);font-weight:900;line-height:1.2}
+.fc .hint{font-size:13px;opacity:.85}
+.fc .a{font-size:clamp(14px,2.5dvh,21px);font-weight:700;line-height:1.3;color:#1b1d29}
+.fc .em{font-size:clamp(32px,8dvh,64px);line-height:1}
+.fc .mac{background:#ffe45c;border-radius:10px;padding:4px 10px;font-weight:900;font-size:clamp(13px,2.1dvh,17px);color:#5a4300}
+.ank{display:flex;gap:6px}
+.ank button{flex:1;min-height:48px;font-weight:900;font-size:clamp(13px,2.1dvh,17px);line-height:1.05}
+.ank .r{background:#d63c31}.ank .y{background:#d9a20f;color:#222}.ank .g{background:#2fa84f}
+.ank small{display:block;font-size:10.5px;font-weight:700;opacity:.9}
+/* videos */
+.vlist{flex:0 0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px}
+.vlist button{min-height:40px;font-size:12.5px;line-height:1.15;text-align:left;padding:4px 8px;background:#3b4a7a;border:2px solid transparent}
+.vlist button.sel{border-color:#ffd23f;background:#b3263a}
+.vlist button small{display:block;opacity:.85;font-size:10.5px}
+.vbox{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;background:#111;border-radius:12px;overflow:hidden;position:relative}
+.vbox .ar{height:100%;max-width:100%;aspect-ratio:16/9;position:relative}
+.vbox iframe,.vbox img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.vbox .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-weight:900;font-size:clamp(14px,2.4dvh,20px);text-align:center;background:rgba(0,0,0,.45);gap:6px;padding:8px}
+.vmeta{font-size:12px;color:#444;line-height:1.25}
+.vmeta a{color:#b3263a;font-weight:800}
+/* guyton */
+.gyq{display:grid;gap:6px}
+.gyq button{min-height:clamp(44px,7.5dvh,64px);text-align:left;font-size:clamp(13px,2.1dvh,17px);line-height:1.2;padding:6px 10px;background:#3b4a7a;border-radius:12px}
+.gyq button.ok{background:#1f9d4d}.gyq button.bad{background:#b3382c}
+.gyq button:disabled{opacity:1;cursor:default}
+.seal{animation:sealIn .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes sealIn{from{transform:scale(.2) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+.etym{animation:etL 1.2s ease-out both}.etym2{animation:etR 1.2s ease-out both}.etym3{animation:etC .8s 1.3s ease-out both}
+@keyframes etL{from{transform:translateX(-60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes etR{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes etC{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.snow{animation:snow 4s linear infinite}
+@keyframes snow{from{transform:translateY(-20px)}to{transform:translateY(120px)}}
+.swim{animation:swim 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes swim{from{transform:translate(-6px,2px)}to{transform:translate(6px,-3px)}}
+.ovEndX{display:flex;gap:6px;align-items:center;margin:6px 0}
+.big.gy{background:linear-gradient(90deg,#c99a00,#e0731c);color:#fff}
+@media (max-width:819px){ .x3b{padding:6px} }
+@media (max-height:660px){ .tools button{min-height:30px} .tools button span{display:none} .tools button b{font-size:17px} }
+@media (max-width:600px){
+ .row2{flex-direction:column;align-items:stretch;gap:6px}
+ .row2 .av{flex:1 1 0 !important;min-height:40px;height:auto;justify-content:center;align-items:center}
+ .row2 .av svg{height:100%;width:auto;max-width:100%}
+ .row2 > div:last-child{flex:0 0 auto !important}
+ .x3 .say{font-size:clamp(13px,2dvh,16px);padding:6px 9px}
+ .x3 .colaz{font-size:clamp(12px,1.95dvh,16px);padding:5px 8px}
+}
+</style>
 </head>
 <body>
 <div id="app">
   <header>
-    <h1>📖 Guyton Cap. 1 · Cena 1: Homeostase</h1>
+    <h1>📖 Guyton 1 · Homeostase</h1>
+    <span class="xp" title="XP e nível"><span id="xpn">Nv1</span><span class="xb"><i id="xpb"></i></span></span>
     <span class="cnt" id="cnt">0/0</span>
     <div class="prog"><i id="prog"></i></div>
-    <button class="ico" id="bMap" aria-label="Mapa do capítulo" title="Mapa do capítulo" style="min-height:30px;width:36px;font-size:15px">🗺</button>
+    <button class="ico" id="bMap" aria-label="Mapa do capítulo" title="Mapa do capítulo" style="min-height:30px;width:34px;font-size:15px">🗺</button>
   </header>
+  <nav class="tools" aria-label="Ferramentas">
+    <button class="t-cat" data-t="cat"><b>🐱</b><span>Macete</span></button>
+    <button class="t-tm" data-t="tm"><b>⏳</b><span>Tempo</span></button>
+    <button class="t-game" data-t="game"><b>🎮</b><span>Jogo</span></button>
+    <button class="t-cards" data-t="cards"><b>🃏</b><span>Cards</span></button>
+    <button class="t-vid" data-t="vid"><b>🎬</b><span>Vídeos</span></button>
+    <button class="t-gy" data-t="gy"><b>🎤</b><span>Guyton</span></button>
+  </nav>
   <div class="stage" id="stage">
     <div class="screen" id="screen"></div>
     <div class="bubble" id="bubble"><span class="who">—</span><span id="btxt"></span><i class="tail down" id="tail"></i></div>
@@ -124,7 +243,7 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
 
 <div class="ov on" id="ovStart"><div class="card">
   <h2>🩺 Guyton · Cap. 1 · Cena 1</h2>
-  <p><b>Homeostase</b> — uma aula-série em que você assiste, reage e escolhe. Protótipo v1 (simples de propósito).</p>
+  <p><b>Homeostase</b> — uma aula-série em que você assiste, reage e escolhe. <b>v3:</b> aula com vozes + 🐱 macetes do Gatinho, ⏳ Máquina do Tempo, 🎮 jogo, 🃏 flashcards, 🎬 trechos do YouTube e 🎤 desafio final com o Guyton. Ganhe XP e suba de nível!</p>
   <div class="cast" id="cast"></div>
   <p style="font-size:12.5px;opacity:.9">🔊 Cada personagem tem a sua própria voz. Aumente o volume do aparelho (no iPhone, tire do modo silencioso). A aula mostra desenhos do dia a dia no quadro: banana, saleiro, piscina, clara de ovo…</p>
   <button class="big" id="bStart">▶ Começar a aula (com som)</button>
@@ -151,10 +270,13 @@ table.mf td{padding:2px 4px;border-bottom:1px solid #3a4260}
   <h2>🎬 Fim da Cena 1</h2>
   <p id="endTxt"></p>
   <div id="endChaps"></div>
-  <button class="big" id="bReplay">↺ Ver a cena de novo</button>
+  <button class="big gy" id="bGuyton">🎤 Frente a Frente com o Guyton</button>
+  <button class="sec" id="bReplay">↺ Ver a cena de novo</button>
   <button class="sec" id="bEndMap">🗺 Mapa do capítulo</button>
 </div></div>
+<div id="ov3" role="dialog" aria-modal="true"></div>
 
+<script type="application/json" id="v3-data">{"text": {"g1": "Miau! Presta atenção, que eu sou sujo mas sou eficaz. Meio interno não é o seu corpo todo: é o aquário. O peixe é a célula, a água é o LEC. Água suja, peixe morto. Fim.", "g2": "Macete sujo dos íons: potássio é banana, e banana a gente guarda dentro de casa. Sódio é sal, e o sal tá fora, no mar. Cloro é piscina, fora também. Proteína é clara de ovo: fica dentro da célula. Só a albumina é a rebelde que passeia no plasma, do lado de fora.", "g3": "Homeostase não é ficar parado. É relacionamento de verdade: briga, faz as pazes, briga, faz as pazes. Quem fica totalmente parado é cadáver, e cadáver não tem homeostase nenhuma.", "g4": "Doença é o aquário virando esgoto. Pensa na ressaca: você bebeu, desidratou, o meio interno saiu do eixo e a cabeça cobra a conta. O corpo corre pra arrumar. Se não conseguir arrumar, aí é doença de verdade.", "g5": "Resumão do gato: célula mora no aquário, o aquário é o LEC, manter o aquário limpo é homeostase, aquário virou esgoto é doença. Pronto. Pode ir pra prova.", "gok1": "Isso aí! Cravou!", "gok2": "Boa! Mandou bem demais!", "gok3": "Combo! Tá voando!", "gbad1": "Errou, mas relaxa: erro aqui é de graça. Na prova não.", "gbad2": "Opa, pegadinha! Olha o macete de novo.", "ggame": "Jogo relâmpago! Vou jogar cada coisa na tela e você decide: vai pra fora, no LEC, ou fica dentro, no LIC. Acertou em sequência, ganha combo.", "gcards": "Agora flashcard estilo Anki, só que aqui dentro, sem sair do app. Lê a pergunta, responde de cabeça, vira o cartão e seja honesto: errou, volta pro fim da fila.", "gvid": "Agora uns professores do mundo explicando a mesma coisa por outros ângulos. Trechinho curto, prometo. Nada de aula de duas horas.", "t1": "Paris, mil oitocentos e sessenta e cinco. Sem celular, sem geladeira, cheiro de cavalo na rua. No laboratório, Claude Bernard percebeu uma coisa genial: lá fora o inverno congela tudo, mas dentro do corpo as células continuam nadando num líquido morno e estável. Ele chamou isso de milieu intérieur: o meio interno. A célula não sente o clima de Paris. Ela sente o líquido que a banha.", "t2": "Harvard, mil novecentos e vinte e seis. Walter Cannon estudava como o corpo reage ao medo, à fome e ao frio. Ele precisava de um nome pra essa mania do corpo de sempre voltar pro normal. Juntou duas palavras gregas: homoios, que quer dizer parecido, e stasis, que quer dizer ficar de pé, um estado. Homeostase: manter um estado parecido. Parecido, não igual. É um equilíbrio que se mexe.", "y0": "Olá. Eu sou Arthur Guyton, o autor desse livro que tira o seu sono. Senta aqui. Três perguntas, como numa banca. Se você me convencer, o capítulo um é seu.", "y1": "Primeira pergunta. Na banca, um colega diz que meio interno é o corpo inteiro. Como você corrige?", "y2": "Segunda pergunta. Um avaliador provoca: homeostase significa que os valores do corpo ficam totalmente fixos?", "y3": "Terceira, a de congresso. Paciente com vômito e diarreia há dois dias, desidratado, com sódio e potássio alterados no exame. Como você explica isso usando o capítulo um?", "yok": "Muito bem. Isso convenceria qualquer banca.", "ybad": "Não exatamente. Pense no aquário e veja a resposta certa.", "yend": "Parabéns. Você defenderia o capítulo um em qualquer banca. Agora vá dormir: sono também é homeostase."}, "videos": [{"id": "wZUy2avfaT4", "start": 52, "end": 140, "label": "Ângulo 1 · Resumo relâmpago 🇧🇷", "channel": "Com Ciência", "dur": "1min28", "ts": "0:52–2:20", "title": "O que é HOMEOSTASE?", "note": "Cannon, meio interno, doença e morte em 90 s"}, {"id": "uw4rO7zQQAk", "start": 509, "end": 590, "label": "Ângulo 2 · Claude Bernard e a “estufa” 🇧🇷", "channel": "MK Fisiologia", "dur": "1min21", "ts": "8:29–9:50", "title": "Introdução à Fisiologia: O que é homeostase ou homeostasia?", "note": "LEC = meio interno; Antártida × Saara, células a 37 °C"}, {"id": "uw4rO7zQQAk", "start": 686, "end": 729, "label": "Ângulo 3 · Cannon: homeo + stasis 🇧🇷", "channel": "MK Fisiologia", "dur": "43s", "ts": "11:26–12:09", "title": "Introdução à Fisiologia: O que é homeostase ou homeostasia?", "note": "etimologia e estado DINÂMICO, não estático"}, {"id": "Iz0Q9nTZCw4", "start": 6, "end": 52, "label": "Ângulo 4 · Desenho divertido 🇺🇸", "channel": "Amoeba Sisters", "dur": "46s", "ts": "0:06–0:52", "title": "Homeostasis and Negative/Positive Feedback", "note": "em inglês — ative legenda/dublagem PT na engrenagem"}, {"id": "0aGMiYVRg_E", "start": 37, "end": 95, "label": "Ângulo 5 · Ninja Nerd (medicina EUA) 🇺🇸", "channel": "Ninja Nerd", "dur": "58s", "ts": "0:37–1:35", "title": "Homeostasis", "note": "homeostase = balanço + “contra-resposta” (feedback negativo)"}]}</script>
 <script type="application/json" id="scene-data">{
  "meta": {
   "title": "Guyton & Hall · Cap. 1 · Organização Funcional do Corpo Humano e Controle do “Meio Interno”",
@@ -965,7 +1087,7 @@ function(){
   {i:'salt',x:10,y:48,sym:'Na⁺',val:'142 mEq/L',tag:'FORA · LEC',nm:'= saleiro',c:'#1f7fc4',bg:'#e1f3ff'},
   {i:'pool',x:204,y:48,sym:'Cl⁻',val:'108 mEq/L',tag:'FORA · LEC',nm:'= piscina',c:'#1f7fc4',bg:'#e1f3ff'},
   {i:'banana',x:10,y:130,sym:'K⁺',val:'140 mEq/L',tag:'DENTRO · LIC',nm:'= banana',c:'#c47a0a',bg:'#fff0cc'},
-  {i:'egg',x:204,y:130,sym:'Albumina',val:'',tag:'DENTRO · LIC',nm:'= clara de ovo',c:'#c47a0a',bg:'#fff0cc'}
+  {i:'egg',x:204,y:130,sym:'Proteínas',val:'',tag:'DENTRO · LIC',nm:'= clara de ovo',c:'#c47a0a',bg:'#fff0cc'}
  ],o='';
  C.forEach(function(k,j){
   o+='<g class="rv" style="animation-delay:'+(.15+j*.55)+'s"><rect x="'+k.x+'" y="'+k.y+'" width="186" height="76" rx="12" fill="'+k.bg+'" stroke="'+k.c+'" stroke-width="3"/>'+ic(k.i,k.x+6,k.y+6,64)+
@@ -1126,7 +1248,7 @@ function applyLine(line){
   if(line.slide) showSlide(line.slide);
 }
 function present(line,isMain){
-  ST.cur=line; applyLine(line);
+  ST.cur=line; applyLine(line); if(window.__V3XP) window.__V3XP(2,'l-'+line.id);
   renderTiles(line.who,line.face); placeBubble(line.who,line); renderInfo();
   if(isMain && line.choice){ST.mode='choice';}
   else {ST.mode='next';}
@@ -1145,11 +1267,13 @@ function next(){
     if(ST.branch.length){present(ST.branch.shift(),false);return;}
     ST.branch=null; ST.fb='';
   }
+  if(ST.i>=0 && window.__V3STOP && window.__V3STOP(BEATS[ST.i].id,function(){goto(ST.i+1);})) return;
   goto(ST.i+1);
 }
 function choose(k){
   var b=BEATS[ST.i], o=b.choice.options[k]; if(!o||ST.mode!=='choice') return;
   ST.chosen=k; ST.mode='branch';
+  if(window.__V3XP) window.__V3XP(b.choice.quiz&&o.correct?15:5,'c-'+b.id,b.choice.quiz&&o.correct?'check-in certo':'escolha');
   if(b.choice.quiz){ST.score.n++; if(o.correct) ST.score.ok++; ST.fb=o.correct?'✅ Certo!':'❌ Quase! A resposta certa está em verde.';}
   else ST.fb='';
   ST.branch=o.branch.slice();
@@ -1183,9 +1307,10 @@ function ctrlRow(){
 function endScene(){
   stopAudio(); ST.mode='end';
   $('#endTxt').innerHTML='Você assistiu à cena completa de <b>Homeostase</b> e acertou <b>'+ST.score.ok+'/'+ST.score.n+'</b> no check-in. O Rafa rasgou a cola e aprendeu de verdade. 😉';
-  $('#endChaps').innerHTML=chapHTML();
+  refreshEnd();
   $('#ovEnd').classList.add('on');
 }
+function refreshEnd(){ var x=window.__V3?window.__V3().XP():0; $('#endChaps').innerHTML='<p style="font-size:13.5px">⭐ Seu XP total: <b>'+x+'</b>. Última fase: encare o <b>Guyton</b> numa defesa oral de 3 perguntas e ganhe o <b>selo de domínio</b>.</p>'; }
 function chapHTML(){
   return DATA.concepts.map(function(c){
     var play=c.status==='playable';
@@ -1203,6 +1328,7 @@ function restart(){
   stopAudio(); clearTimeout(ST.timer);
   ST.i=-1;ST.branch=null;ST.mood=JSON.parse(JSON.stringify(SCENE.initialMood));ST.cola='none';ST.slide=0;ST.score={ok:0,n:0};ST.fb='';ST.chosen=null;
   $('#screen').innerHTML=''; ['#ovEnd','#ovMap','#ovAud'].forEach(function(s){$(s).classList.remove('on')});
+  if(window.__V3RESET) window.__V3RESET(); if(window.__V3) window.__V3().close&&document.getElementById('ov3').classList.contains('on')&&window.__V3().close();
   ST.started=true; goto(0);
 }
 
@@ -1218,7 +1344,7 @@ $('#bEndMap').onclick=function(){$('#ovEnd').classList.remove('on'); $('#chaps')
 $('#bAud').onclick=function(){$('#mf').innerHTML=manifestHTML(); $('#ovMap').classList.remove('on'); $('#ovAud').classList.add('on');};
 $('#bAudClose').onclick=function(){$('#ovAud').classList.remove('on');};
 document.addEventListener('keydown',function(e){
-  if(document.querySelector('.ov.on')) return;
+  if(document.querySelector('.ov.on')||document.querySelector('#ov3.on')) return;
   if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'){ if(ST.mode==='next'){e.preventDefault();next();} }
   else if(e.key>='1'&&e.key<='3'&&ST.mode==='choice'){choose(+e.key-1);}
 });
@@ -1227,8 +1353,284 @@ window.addEventListener('resize',function(){ if(ST.cur) placeBubble(ST.cur.who,S
 ST.mood=JSON.parse(JSON.stringify(SCENE.initialMood));
 renderTiles(null); showSlide(1); ST.slide=1;
 $('#bubble').innerHTML='<span class="who">Sala de aula</span><span id="btxt">Toque em “Começar a aula”.</span><i class="tail down" id="tail"></i>';
-window.__GUYTON={ST:ST,AUD:AUD,BEATS:BEATS,next:next,choose:choose};
+window.__GUYTON={ST:ST,AUD:AUD,BEATS:BEATS,next:next,choose:choose,goto:goto,stopAudio:stopAudio,unlockAudio:unlockAudio,AEL:AEL,ICON:ICON,ic:ic,cellSVG:cellSVG,refreshEnd:refreshEnd};
 })();
+</script>
+<script>
+(function(){
+"use strict";
+var G=window.__GUYTON, ST=G.ST, AEL=G.AEL;
+var X3=JSON.parse(document.getElementById('v3-data').textContent);
+var $=function(s,r){return (r||document).querySelector(s)};
+var OV=$('#ov3');
+/* ---------- XP / NÍVEL ---------- */
+var LV=[[0,'Calouro'],[60,'Monitor'],[150,'Interno'],[280,'Residente'],[450,'Guyton Jr.']];
+var XP=0; try{XP=+localStorage.getItem('g1v3xp')||0;}catch(e){}
+var GOT={};
+function lvl(){var i=0;for(var k=0;k<LV.length;k++) if(XP>=LV[k][0]) i=k; return i;}
+function renderXP(){var i=lvl(),a=LV[i][0],b=LV[i+1]?LV[i+1][0]:a+200;
+  $('#xpn').textContent=innerWidth<520?('⭐'+(i+1)+' · '+XP+'XP'):('Nv'+(i+1)+' · '+LV[i][1]+' · '+XP+'XP');
+  $('#xpb').style.width=Math.min(100,(XP-a)/(b-a)*100)+'%';}
+function xp(n,key,label){ if(key){ if(GOT[key]) return; GOT[key]=1; }
+  var before=lvl(); XP+=n; try{localStorage.setItem('g1v3xp',XP);}catch(e){} renderXP();
+  var old=document.querySelector('.xpop'); if(old) old.remove(); var p=document.createElement('div'); p.className='xpop'; p.textContent='+'+n+' XP'+(label?' · '+label:'')+(lvl()>before?' · ⭐ NÍVEL '+(lvl()+1)+'!':'');
+  document.body.appendChild(p); setTimeout(function(){p.remove();},1400);}
+window.__V3XP=xp;
+/* ---------- ÁUDIO EXTRA (mesmo <audio> desbloqueado; base64 igual às falas) ---------- */
+var XB={},tok=0;
+function setXW(on){var c=$('.x3',OV); if(c) c.classList.toggle('xplay',!!on);}
+AEL.addEventListener('playing',function(){ if((AEL.dataset.id||'').indexOf('x_')===0) setXW(true); });
+['pause','ended','error'].forEach(function(ev){AEL.addEventListener(ev,function(){ if((AEL.dataset.id||'').indexOf('x_')===0||ev!=='error') setXW(false); });});
+function playX(id){
+  G.stopAudio(); var my=++tok; if(!ST.sound) return;
+  var go=function(url){ if(my!==tok) return; AEL.dataset.id='x_'+id; if(AEL.src===url){ try{AEL.currentTime=0;}catch(e){} } else AEL.src=url; var p=AEL.play(); if(p&&p.catch) p.catch(function(){}); };
+  if(XB[id]) return go(XB[id]);
+  fetch('./audio/'+id+'.mp3.b64').then(function(r){if(!r.ok) throw 0; return r.text();}).then(function(t){
+    var bin=atob(t.replace(/\s+/g,'')),u=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+    XB[id]=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'})); go(XB[id]);
+  }).catch(function(){});
+}
+function stopX(){tok++; G.stopAudio(); setXW(false);}
+/* ---------- DESENHOS ---------- */
+function catSVG(mood){
+  var eyes = mood==='bad' ? '<path d="M38 52 l10 6 M48 52 l-10 6 M72 52 l10 6 M82 52 l-10 6" stroke="#222" stroke-width="3" stroke-linecap="round"/>'
+   : '<circle cx="45" cy="55" r="4.5" fill="#222"/><circle cx="76" cy="55" r="4.5" fill="#222"/><circle cx="46.5" cy="53.5" r="1.5" fill="#fff"/><circle cx="77.5" cy="53.5" r="1.5" fill="#fff"/><path d="M35 49 Q45 45 55 50" stroke="#7a4517" stroke-width="3" fill="none"/><path d="M66 48 Q76 43 86 47" stroke="#7a4517" stroke-width="3" fill="none"/>';
+  var mouth = mood==='bad' ? '<path d="M50 79 Q60 72 70 79" stroke="#5a2a0a" stroke-width="3" fill="none" stroke-linecap="round"/>'
+   : '<path d="M48 74 Q58 82 74 72" stroke="#5a2a0a" stroke-width="3" fill="#ff8fa3" stroke-linecap="round"/><path d="M72 74 L92 66" stroke="#d9b26b" stroke-width="3" stroke-linecap="round"/>';
+  return '<svg class="talker" viewBox="0 0 120 130" role="img" aria-label="Gatinho Sujo mas Eficaz">'+
+  '<path d="M90 116 Q122 104 108 70 Q104 60 98 66" stroke="#7a4517" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M90 116 Q122 104 108 70 Q104 60 98 66" stroke="#f29c4b" stroke-width="7" fill="none" stroke-linecap="round"/>'+
+  '<ellipse cx="60" cy="110" rx="34" ry="19" fill="#f29c4b" stroke="#7a4517" stroke-width="3"/><ellipse cx="60" cy="114" rx="18" ry="11" fill="#ffe2bf"/>'+
+  '<ellipse cx="44" cy="124" rx="9" ry="5" fill="#ffe2bf" stroke="#7a4517" stroke-width="2.5"/><ellipse cx="76" cy="124" rx="9" ry="5" fill="#ffe2bf" stroke="#7a4517" stroke-width="2.5"/>'+
+  '<path d="M22 46 L26 8 L52 28Z" fill="#f29c4b" stroke="#7a4517" stroke-width="3" stroke-linejoin="round"/><path d="M28 36 L30 18 L43 29Z" fill="#ff9fb4"/>'+
+  '<path d="M98 46 L94 8 L68 28Z" fill="#f29c4b" stroke="#7a4517" stroke-width="3" stroke-linejoin="round"/><path d="M92 36 L90 18 L77 29Z" fill="#ff9fb4"/>'+
+  '<rect x="84" y="14" width="16" height="7" rx="3" fill="#fff3d6" stroke="#b08a5a" stroke-width="1.5" transform="rotate(35 92 17)"/>'+
+  '<ellipse cx="60" cy="60" rx="42" ry="34" fill="#f6a85a" stroke="#7a4517" stroke-width="3"/>'+
+  '<path d="M52 28 L54 38 M60 27 L60 38 M68 28 L66 38" stroke="#c46a1c" stroke-width="3" stroke-linecap="round"/>'+
+  '<ellipse cx="34" cy="76" rx="8" ry="4.5" fill="#7a5a3a" opacity=".5"/><circle cx="88" cy="38" r="4" fill="#7a5a3a" opacity=".45"/><circle cx="94" cy="72" r="2.5" fill="#7a5a3a" opacity=".5"/>'+
+  eyes+'<g fill="rgba(255,255,255,.25)" stroke="#1b1d29" stroke-width="3.2"><circle cx="45" cy="56" r="11"/><circle cx="76" cy="56" r="11"/></g><path d="M56 55 Q60.5 51 65 55" stroke="#1b1d29" stroke-width="3" fill="none"/>'+
+  '<path d="M57 65 L64 65 L60.5 70Z" fill="#ff6b8b" stroke="#7a4517" stroke-width="1.5"/>'+mouth+
+  '<g stroke="#5a3a1a" stroke-width="1.6" stroke-linecap="round"><path d="M26 66 L6 62"/><path d="M26 71 L6 73"/><path d="M95 66 L115 62"/><path d="M95 71 L115 73"/></g></svg>';
+}
+function guytonSVG(){
+  return '<svg class="talker" viewBox="0 0 120 130" role="img" aria-label="Arthur Guyton">'+
+  '<path d="M14 130 Q16 96 60 92 Q104 96 106 130Z" fill="#fff" stroke="#9aa4b2" stroke-width="3"/><path d="M48 93 L60 120 L72 93Z" fill="#cfe3ff"/><path d="M50 98 L60 104 L50 110Z M70 98 L60 104 L70 110Z" fill="#d62828" stroke="#8a1414" stroke-width="1.5"/><circle cx="60" cy="104" r="3" fill="#8a1414"/>'+
+  '<rect x="52" y="78" width="16" height="16" fill="#e8bf9a"/>'+
+  '<ellipse cx="60" cy="52" rx="32" ry="36" fill="#f0c9a4" stroke="#8a6a4a" stroke-width="3"/>'+
+  '<path d="M28 50 Q26 30 34 26 Q30 40 34 56Z M92 50 Q94 30 86 26 Q90 40 86 56Z" fill="#eef1f5" stroke="#b9c0cc" stroke-width="2"/>'+
+  '<ellipse cx="50" cy="24" rx="10" ry="5" fill="#fff" opacity=".6"/>'+
+  '<g fill="#fff" stroke="#2b2b2b" stroke-width="3.2"><rect x="34" y="46" width="22" height="16" rx="6"/><rect x="64" y="46" width="22" height="16" rx="6"/></g><path d="M56 52 L64 52" stroke="#2b2b2b" stroke-width="3"/>'+
+  '<circle cx="45" cy="54" r="3.4" fill="#222"/><circle cx="75" cy="54" r="3.4" fill="#222"/><path d="M36 41 Q45 37 54 41 M66 41 Q75 37 84 41" stroke="#c9ced6" stroke-width="3.5" fill="none" stroke-linecap="round"/>'+
+  '<path d="M57 60 Q60 68 63 60" stroke="#8a6a4a" stroke-width="2.5" fill="none"/><path d="M47 73 Q60 82 73 73" stroke="#7a3a2a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+}
+function scenePARIS(){
+  var sn=''; for(var i=0;i<26;i++){var x=(i*37)%250+4,y=(i*23)%90+40; sn+='<circle class="snow" style="animation-delay:-'+(i%7*0.6)+'s;animation-duration:'+(3+i%4)+'s" cx="'+x+'" cy="'+y+'" r="'+(1.5+i%3*0.6)+'" fill="#fff"/>';}
+  var cells=''; [[300,140,'#ff7a7a'],[332,120,'#7fd18b'],[318,168,'#5ec8f2'],[350,156,'#c29bff']].forEach(function(c,k){cells+='<g class="swim" style="animation-delay:'+(k*.5)+'s"><circle cx="'+c[0]+'" cy="'+c[1]+'" r="11" fill="'+c[2]+'" stroke="#fff" stroke-width="2"/><circle cx="'+(c[0]-2)+'" cy="'+(c[1]-2)+'" r="4" fill="#fff" opacity=".7"/></g>';});
+  return '<svg viewBox="0 0 400 230" font-family="system-ui,Segoe UI,Arial,sans-serif">'+
+  '<rect width="400" height="230" fill="#1b2350"/><rect x="0" y="0" width="262" height="230" fill="#22306b"/><circle cx="220" cy="34" r="16" fill="#fff6c8"/>'+
+  '<path d="M0 150 L20 150 L20 110 L34 96 L48 110 L48 150 L70 150 L70 92 L86 92 L86 72 L96 60 L106 72 L106 92 L122 92 L122 150 L150 150 L150 118 L180 104 L210 118 L210 150 L262 150 L262 230 L0 230Z" fill="#141a3a"/>'+
+  '<g fill="#ffd27a"><rect x="76" y="104" width="6" height="9"/><rect x="110" y="104" width="6" height="9"/><rect x="28" y="122" width="5" height="8"/><rect x="170" y="126" width="6" height="8"/></g>'+
+  '<rect x="0" y="176" width="262" height="54" fill="#bfe6ff"/><path d="M20 190 L60 200 L52 214 M120 186 L150 198 L180 192 M200 206 L240 196" stroke="#7fb8de" stroke-width="2" fill="none"/>'+
+  '<g><rect x="232" y="96" width="4" height="80" fill="#333"/><path d="M224 96 L244 96 L240 84 L228 84Z" fill="#ffd23f" stroke="#333" stroke-width="2"/><circle cx="234" cy="90" r="9" fill="#ffd23f" opacity=".35"/></g>'+sn+
+  '<g transform="translate(150,96)"><rect x="-4" y="-46" width="28" height="30" rx="2" fill="#111"/><rect x="-10" y="-18" width="40" height="5" rx="2" fill="#111"/><circle cx="10" cy="0" r="14" fill="#f0c9a4" stroke="#5a3a1a" stroke-width="2"/><path d="M-4 -2 Q-6 14 4 16 M24 -2 Q26 14 16 16" stroke="#6b4a2a" stroke-width="5" fill="none"/><circle cx="5" cy="-1" r="2" fill="#222"/><circle cx="15" cy="-1" r="2" fill="#222"/><path d="M-8 18 Q10 12 28 18 L32 60 L-12 60Z" fill="#fff" stroke="#9aa4b2" stroke-width="2"/><path d="M30 30 L46 24 L50 36 L40 42Z" fill="#9adfff" stroke="#2a8bd1" stroke-width="2"/></g>'+
+  '<rect x="10" y="10" width="124" height="28" rx="14" fill="#ffd23f"/><text x="72" y="30" font-size="15" font-weight="900" text-anchor="middle" fill="#3a2a00">PARIS · 1865</text>'+
+  '<g><rect x="10" y="190" width="70" height="28" rx="8" fill="#fff"/><text x="45" y="210" font-size="16" font-weight="900" text-anchor="middle" fill="#1f6fb0">❄ −5 °C</text></g>'+
+  '<text x="130" y="224" font-size="11" fill="#1b2350" font-weight="700" text-anchor="middle">LÁ FORA: frio, sujeira, caos</text>'+
+  '<circle cx="330" cy="146" r="58" fill="#ffb86b" stroke="#fff" stroke-width="5"/><circle cx="330" cy="146" r="58" fill="url(#gw)"/>'+
+  '<defs><radialGradient id="gw"><stop offset="0" stop-color="#ffe0a8"/><stop offset="1" stop-color="#ff9a3c" stop-opacity=".6"/></radialGradient></defs>'+cells+
+  '<rect x="276" y="62" width="110" height="26" rx="13" fill="#fff"/><text x="331" y="80" font-size="12.5" font-weight="900" text-anchor="middle" fill="#c4372b">milieu intérieur</text>'+
+  '<rect x="298" y="196" width="66" height="26" rx="8" fill="#fff"/><text x="331" y="214" font-size="15" font-weight="900" text-anchor="middle" fill="#c4372b">🔥 37 °C</text>'+
+  '<text x="331" y="40" font-size="11.5" font-weight="800" text-anchor="middle" fill="#ffd23f">AQUI DENTRO:</text><text x="331" y="54" font-size="11.5" font-weight="800" text-anchor="middle" fill="#fff">células nadando no LEC</text></svg>';
+}
+function sceneHARVARD(){
+  return '<svg viewBox="0 0 400 230" font-family="system-ui,Segoe UI,Arial,sans-serif">'+
+  '<rect width="400" height="230" fill="#fff4e0"/><rect x="0" y="150" width="400" height="80" fill="#8fbf6a"/>'+
+  '<path d="M6 150 L6 70 L60 40 L114 70 L114 150Z" fill="#b3473a" stroke="#6a2318" stroke-width="3"/><g fill="#fff">'+[18,40,62,84].map(function(x){return '<rect x="'+x+'" y="84" width="14" height="22"/><rect x="'+x+'" y="116" width="14" height="22"/>';}).join('')+'</g><circle cx="60" cy="62" r="8" fill="#fff" stroke="#6a2318" stroke-width="2"/>'+
+  '<g transform="translate(70,112)"><circle cx="0" cy="0" r="15" fill="#f0c9a4" stroke="#5a3a1a" stroke-width="2"/><path d="M-14 -4 Q0 -22 14 -4" fill="#6b4a2a"/><path d="M-7 7 Q0 3 7 7" stroke="#4a2a1a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="-5" cy="-1" r="2" fill="#222"/><circle cx="5" cy="-1" r="2" fill="#222"/><path d="M-16 18 Q0 12 16 18 L20 40 L-20 40Z" fill="#3a4a6a"/></g>'+
+  '<rect x="128" y="14" width="262" height="150" rx="10" fill="#234a3a" stroke="#8d6e4a" stroke-width="6"/>'+
+  '<g class="etym"><rect x="142" y="30" width="108" height="40" rx="8" fill="#ffd23f"/><text x="196" y="50" font-size="17" font-weight="900" text-anchor="middle" fill="#3a2a00">HOMOIOS</text><text x="196" y="64" font-size="10.5" font-weight="800" text-anchor="middle" fill="#3a2a00">= parecido (≠ igual!)</text></g>'+
+  '<text x="259" y="56" font-size="22" font-weight="900" text-anchor="middle" fill="#fff">+</text>'+
+  '<g class="etym2"><rect x="268" y="30" width="108" height="40" rx="8" fill="#7fd1ff"/><text x="322" y="50" font-size="17" font-weight="900" text-anchor="middle" fill="#0a3a5a">STASIS</text><text x="322" y="64" font-size="10.5" font-weight="800" text-anchor="middle" fill="#0a3a5a">= ficar de pé / estado</text></g>'+
+  '<g class="etym3"><text x="259" y="104" font-size="30" font-weight="900" text-anchor="middle" fill="#fff" letter-spacing="1">HOMEOSTASE</text><text x="259" y="126" font-size="13" font-weight="800" text-anchor="middle" fill="#ffd23f">“manter um estado PARECIDO” = quase constante</text><text x="259" y="148" font-size="12" text-anchor="middle" fill="#c9f0d9">equilíbrio DINÂMICO · Walter Cannon · 1926</text></g>'+
+  '<g transform="translate(150,166) scale(.62)">'+G.ic('seesaw',0,0,100)+'</g><text x="230" y="196" font-size="13" font-weight="900" fill="#2e6b2e">sobe, desce, volta pro normal</text><text x="230" y="214" font-size="12" font-weight="700" fill="#2e6b2e">= vivo. Parado de vez = cadáver.</text>'+
+  '<rect x="8" y="8" width="112" height="26" rx="13" fill="#b3473a"/><text x="64" y="26" font-size="13.5" font-weight="900" text-anchor="middle" fill="#fff">HARVARD · 1926</text></svg>';
+}
+function icoSVG(k){
+  if(k==='blood') return '<svg viewBox="0 0 100 100"><path d="M50 6 C50 6 18 48 18 66 A32 32 0 0 0 82 66 C82 48 50 6 50 6Z" fill="#e53935" stroke="#8a1414" stroke-width="3"/><circle cx="40" cy="64" r="8" fill="#ff8a80"/><circle cx="58" cy="74" r="6" fill="#ff8a80"/><text x="50" y="96" font-size="11" text-anchor="middle" font-weight="900" fill="#8a1414">plasma</text></svg>';
+  if(k==='inter') return '<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="12" fill="#bfe6ff"/>'+G.cellSVG(28,30,18,true)+G.cellSVG(72,34,16,true)+G.cellSVG(50,74,18,true)+'<path d="M8 54 q10 -8 20 0 t20 0 t20 0 t20 0" stroke="#1f6fb0" stroke-width="3" fill="none"/></svg>';
+  return '<svg viewBox="0 0 100 100">'+G.ICON[k]()+'</svg>';
+}
+/* ---------- MOLDURA DO OVERLAY ---------- */
+var CUR=null, CONT=null;
+function frame(o){ /* o: color,title,tabs,body,foot */
+  OV.innerHTML='<div class="x3" style="--xc:'+(o.color||'#7b5ea7')+'"><div class="x3h"><span class="tt">'+o.title+'</span>'+(o.tabs||'')+'<button id="x3close" aria-label="Fechar">✕</button></div><div class="x3b">'+o.body+'</div><div class="x3f">'+o.foot+'</div></div>';
+  OV.classList.add('on'); $('#x3close').onclick=close;
+}
+function close(){ stopX(); OV.classList.remove('on'); OV.innerHTML=''; CUR=null; var c=CONT; CONT=null; if(c) c(); }
+function open(kind,arg,cont){ CONT=cont||null; CUR=kind; G.stopAudio(); ST.auto=false; var ba=$('#bAuto'); if(ba) ba.classList.remove('on');
+  ({cat:openCat,tm:openTM,game:openGame,cards:openCards,vid:openVid,gy:openGuyton})[kind](arg); }
+function bind(sel,fn){var e=$(sel,OV); if(e) e.onclick=fn;}
+var goLbl=function(){return CONT?'Continuar a aula ▶':'Voltar pra aula ▶';};
+/* ---------- 🐱 MACETE ---------- */
+var COLA={g1:'Meio interno = LEC = o AQUÁRIO 🐟 (não o corpo todo!)',g2:'🍌 K⁺ DENTRO · 🧂 Na⁺ FORA · 🏊 Cl⁻ FORA · 🥚 Proteínas DENTRO',g3:'Homeostase = equilíbrio DINÂMICO (briga ↔ pazes) ⚖️',g4:'Doença = distúrbio da homeostase (aquário → esgoto) 🤢',g5:'Célula 🐟 → LEC 💧 → Homeostase ⚖️ → falhou = Doença 🤒'};
+var SL2G={1:'g1',2:'g1',3:'g2',4:'g3',5:'g4',6:'g5'};
+function openCat(id){ id=id||SL2G[ST.slide||1]||'g1';
+  frame({color:'#7b3fbf',title:'🐱 Gatinho Sujo mas Eficaz · macete',
+    body:'<div class="row2" style="flex:1 1 0;min-height:0"><div class="av" style="flex:0 0 34%">'+catSVG()+'</div><div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0"><div class="say"><b class="w">Gatinho · sujo mas eficaz <span class="xw"><i></i><i></i><i></i><i></i></span></b>'+X3.text[id]+'</div></div></div><div class="colaz">✍️ COLA: '+COLA[id]+'</div>',
+    foot:'<button class="ic" id="xr">🔁</button><button class="go" id="xg">'+goLbl()+'</button>'});
+  bind('#xr',function(){playX(id);}); bind('#xg',close); playX(id); xp(5,'cat-'+id,'macete');
+}
+/* ---------- ⏳ MÁQUINA DO TEMPO ---------- */
+function openTM(era){ era=era||'paris';
+  var P=era==='paris';
+  var tabs='<div class="tabs"><button id="tp" class="'+(P?'sel':'')+'">🎩 1865</button><button id="th" class="'+(P?'':'sel')+'">🎓 1926</button></div>';
+  var cap=P?'<b>Claude Bernard</b> percebeu: lá fora o inverno de Paris congela tudo, mas as células seguem nadando num líquido morno e estável. Nome: <b>milieu intérieur</b> = <b>meio interno</b> (o LEC).'
+           :'<b>Walter Cannon</b> juntou <b>homoios</b> (parecido, NÃO igual) + <b>stasis</b> (ficar de pé / estado) = <b>HOMEOSTASE</b>: manter o meio interno <b>quase</b> constante. Equilíbrio que se mexe.';
+  frame({color:'#1f5f8a',title:'⏳ Máquina do Tempo',tabs:tabs,
+    body:'<div class="fill">'+(P?scenePARIS():sceneHARVARD())+'</div><div class="say"><b class="w">Narradora da Máquina do Tempo <span class="xw"><i></i><i></i><i></i><i></i></span></b>'+cap+'</div>',
+    foot:'<button class="ic" id="xr">🔁</button>'+(P?'<button id="xn">Ir pra 1926 ⏩</button>':'')+'<button class="go" id="xg">'+goLbl()+'</button>'});
+  bind('#tp',function(){openTM('paris');}); bind('#th',function(){openTM('harvard');}); bind('#xn',function(){openTM('harvard');});
+  bind('#xr',function(){playX(P?'t1':'t2');}); bind('#xg',close); playX(P?'t1':'t2'); xp(10,'tm-'+era,'viagem no tempo');
+}
+/* ---------- 🎮 MINI-JOGO ---------- */
+var ITEMS=[{k:'banana',n:'🍌 Potássio K⁺',a:'in',w:'K⁺ ≈ 140 mEq/L DENTRO da célula. Banana a gente guarda em casa!'},
+ {k:'salt',n:'🧂 Sódio Na⁺',a:'out',w:'Na⁺ ≈ 142 mEq/L no LEC. Sal tá no mar: FORA.'},
+ {k:'pool',n:'🏊 Cloreto Cl⁻',a:'out',w:'Cl⁻ ≈ 108 mEq/L no LEC. Piscina é lá fora.'},
+ {k:'egg',n:'🥚 Proteínas (clara de ovo)',a:'in',w:'O LIC tem ~4× mais proteína que o plasma. Pegadinha: a albumina é a proteína do plasma (FORA).'},
+ {k:'blood',n:'🩸 Plasma sanguíneo',a:'out',w:'Plasma = a parte do LEC que corre nos vasos (~1/4 do LEC).'},
+ {k:'inter',n:'💧 Líquido entre as células',a:'out',w:'Líquido intersticial = ~3/4 do LEC. É o “corredor do prédio” da célula.'}];
+var GM=null;
+function openGame(){ GM={q:ITEMS.slice().sort(function(){return Math.random()-.5;}),i:-1,ok:0,combo:0,best:0,pick:null};
+  frame({color:'#2e7d3c',title:'🎮 Joga no LEC ou no LIC!',
+    body:'<div class="row2" style="flex:1 1 0;min-height:0"><div class="av" style="flex:0 0 32%">'+catSVG()+'</div><div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0"><div class="say"><b class="w">Regras do Gatinho <span class="xw"><i></i><i></i><i></i><i></i></span></b>Vai aparecer uma coisa por vez. Você decide: <b style="color:#1f7fc4">⬅ FORA (LEC)</b> ou <b style="color:#d9820f">DENTRO (LIC) ➡</b>. Acertos em sequência = <b>COMBO</b> e XP em dobro.</div><div class="colaz">🍌 dentro · 🧂🏊 fora · 🥚 dentro</div></div></div>',
+    foot:'<button class="ic" id="xr">🔁</button><button class="go" id="xg">Jogar! ▶</button>'});
+  bind('#xr',function(){playX('ggame');}); bind('#xg',gNext); playX('ggame');
+}
+function gNext(){ GM.i++; GM.pick=null; if(GM.i>=GM.q.length) return gEnd(); gRender(); }
+function gRender(){ var it=GM.q[GM.i], p=GM.pick, ok=p&&p===it.a;
+  var b=function(s,l){var c=s; if(p){ if(s===it.a) c+=' ok'; else if(s===p) c+=' bad'; } return '<button class="'+c+'" data-s="'+s+'" '+(p?'disabled':'')+'>'+l+'</button>';};
+  frame({color:'#2e7d3c',title:'🎮 Joga no LEC ou no LIC!',
+    body:'<div class="ghud"><span>Item '+(GM.i+1)+'/'+GM.q.length+'</span><span class="cb">'+(GM.combo>1?'🔥 COMBO x'+GM.combo:'')+'</span><span>✅ '+GM.ok+'</span></div>'+
+     '<div class="gitem">'+icoSVG(it.k)+'<div class="nm">'+it.n+'</div></div>'+
+     (p?'<div class="gres '+(ok?'ok':'bad')+'"><b>'+(ok?'✅ Cravou!':'❌ Errou!')+'</b> '+it.w+' <span class="xw"><i></i><i></i><i></i><i></i></span></div>':'')+
+     '<div class="gbtns">'+b('out','⬅ FORA<br><small>LEC</small>')+b('in','DENTRO ➡<br><small>LIC</small>')+'</div>',
+    foot:p?'<button class="go" id="xg">'+(GM.i+1<GM.q.length?'Próximo item ▶':'Ver resultado 🏆')+'</button>':'<button id="xs">Pular jogo</button>'});
+  OV.querySelectorAll('.gbtns button').forEach(function(x){x.onclick=function(){gPick(x.getAttribute('data-s'));};});
+  bind('#xg',gNext); bind('#xs',close);
+}
+function gPick(s){ if(GM.pick) return; var it=GM.q[GM.i]; GM.pick=s;
+  if(s===it.a){GM.ok++;GM.combo++;GM.best=Math.max(GM.best,GM.combo); xp(GM.combo>1?20:10,null,GM.combo>1?'combo x'+GM.combo:'acerto'); playX(GM.combo>2?'gok3':(GM.ok%2?'gok1':'gok2'));}
+  else {GM.combo=0; playX(GM.i%2?'gbad2':'gbad1');}
+  gRender(); }
+function gEnd(){ var perf=GM.ok===GM.q.length;
+  frame({color:'#2e7d3c',title:'🏆 Resultado do jogo',
+    body:'<div class="row2" style="flex:1 1 0;min-height:0"><div class="av" style="flex:0 0 36%">'+catSVG(GM.ok<3?'bad':'')+'</div><div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0"><div class="say" style="font-size:clamp(16px,2.8dvh,24px)"><b class="w">Placar</b>✅ <b>'+GM.ok+'/'+GM.q.length+'</b> · melhor combo 🔥 <b>x'+GM.best+'</b><br>'+(perf?'Gabaritou! Nem eu, que sou eficaz. 😼':'Bom! Joga de novo até gabaritar — é rápido.')+'</div><div class="colaz">FORA (LEC): Na⁺, Cl⁻, plasma, intersticial · DENTRO (LIC): K⁺, proteínas</div></div></div>',
+    foot:'<button id="xa">↺ Jogar de novo</button><button class="go" id="xg">'+goLbl()+'</button>'});
+  if(perf) xp(25,'game-perfect','gabaritou');
+  bind('#xa',openGame); bind('#xg',close);
+}
+/* ---------- 🃏 FLASHCARDS (Anki embutido) ---------- */
+var CARDS=[
+ {id:'c1',q:'O que é o “meio interno”?',a:'O <b>LEC</b> (líquido extracelular): plasma + líquido intersticial — onde as células vivem.',e:'🐟💧',m:'Aquário, não o peixe!'},
+ {id:'c2',q:'Quem criou o termo “meio interno” (milieu intérieur)?',a:'<b>Claude Bernard</b>, fisiologista francês, século XIX (Paris, ~1865).',e:'🎩🇫🇷',m:'Bernard = “Bernard do Bairro interno”'},
+ {id:'c3',q:'Quanto do corpo é água, e como se divide?',a:'Água ≈ <b>60%</b> do peso. <b>LIC ≈ 40%</b> (2/3, dentro) · <b>LEC ≈ 20%</b> (1/3, fora).',e:'💧📊',m:'60 · 40 · 20 — “a casa tem mais gente dentro”'},
+ {id:'c4',q:'Quem domina FORA e DENTRO da célula?',a:'<b>FORA (LEC):</b> Na⁺, Cl⁻, HCO₃⁻, O₂, glicose.<br><b>DENTRO (LIC):</b> K⁺, fosfato, Mg²⁺ e proteínas.',e:'🧂🍌',m:'Sal no mar (fora) · banana em casa (dentro)'},
+ {id:'c5',q:'Etimologia de HOMEOSTASE?',a:'<b>Walter Cannon</b> (1926): <b>homoios</b> = parecido + <b>stasis</b> = ficar de pé/estado → condição <b>quase</b> constante.',e:'⚖️🏛️',m:'Parecido ≠ igual: equilíbrio que se mexe'},
+ {id:'c6',q:'Segundo o Guyton, o que é doença?',a:'Um <b>distúrbio da homeostase</b>. Se grave e prolongado → <b>morte</b>.',e:'🤒🤢',m:'Aquário virando esgoto'}];
+var FC=null, SRS={}; try{SRS=JSON.parse(localStorage.getItem('g1v3srs')||'{}');}catch(e){}
+function openCards(){ FC={q:CARDS.slice(),flip:false,done:0,miss:0};
+  frame({color:'#a8561a',title:'🃏 Flashcards (Anki aqui dentro)',
+    body:'<div class="row2" style="flex:1 1 0;min-height:0"><div class="av" style="flex:0 0 32%">'+catSVG()+'</div><div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0"><div class="say"><b class="w">Como funciona <span class="xw"><i></i><i></i><i></i><i></i></span></b>Leia a pergunta e responda <b>de cabeça</b>. Toque no cartão pra virar. Depois seja honesto:<br>🔴 <b>Errei</b> = volta pro fim da fila agora · 🟡 <b>Quase</b> = revisa amanhã · 🟢 <b>Cravei</b> = revisa daqui a dias.</div><div class="colaz">Repetição espaçada (estilo Anki/SM-2) sem sair do app</div></div></div>',
+    foot:'<button class="ic" id="xr">🔁</button><button class="go" id="xg">Começar ▶</button>'});
+  bind('#xr',function(){playX('gcards');}); bind('#xg',fRender); playX('gcards');
+}
+function due(id){var s=SRS[id]; if(!s) return 'novo'; var d=Math.round((s.due-Date.now())/864e5); return d<=0?'hoje':'em '+d+' dia'+(d>1?'s':'');}
+function fRender(){ if(!FC.q.length) return fEnd(); var c=FC.q[0];
+  frame({color:'#a8561a',title:'🃏 Flashcards · restam '+FC.q.length,
+    body:'<div class="ghud"><span>✅ cravados: '+FC.done+'</span><span>revisão: '+due(c.id)+'</span><span>🔴 '+FC.miss+'</span></div>'+
+    '<div class="fc'+(FC.flip?' flip':'')+'" id="fc"><div class="in"><div class="fa"><div class="em">'+c.e+'</div><div class="q">'+c.q+'</div><div class="hint">👆 toque para virar</div></div>'+
+    '<div class="fb2"><div class="em">'+c.e+'</div><div class="a">'+c.a+'</div><div class="mac">🐱 '+c.m+'</div></div></div></div>'+
+    (FC.flip?'<div class="ank"><button class="r" data-r="0">🔴 Errei<small>volta já</small></button><button class="y" data-r="1">🟡 Quase<small>amanhã</small></button><button class="g" data-r="2">🟢 Cravei<small>em 3+ dias</small></button></div>':''),
+    foot:FC.flip?'<button id="xs">Sair dos cards</button>':'<button id="xs">Sair dos cards</button><button class="go" id="xf">🔄 Virar cartão</button>'});
+  var flip=function(){ if(FC.flip) return; FC.flip=true; xp(3,'flip-'+c.id,'virou'); fRender(); };
+  bind('#fc',flip); bind('#xf',flip); bind('#xs',close);
+  OV.querySelectorAll('.ank button').forEach(function(x){x.onclick=function(){fRate(+x.getAttribute('data-r'));};});
+}
+function fRate(r){ var c=FC.q.shift(), s=SRS[c.id]||{ease:2.5,iv:0};
+  if(r===0){ s.iv=0; s.ease=Math.max(1.3,s.ease-.2); FC.q.push(c); FC.miss++; }
+  else if(r===1){ s.iv=1; s.ease=Math.max(1.3,s.ease-.15); FC.done++; xp(4,null,'quase'); }
+  else { s.iv=s.iv?Math.round(s.iv*s.ease):3; s.ease+=.1; FC.done++; xp(6,null,'cravei'); }
+  s.due=Date.now()+s.iv*864e5; SRS[c.id]=s; try{localStorage.setItem('g1v3srs',JSON.stringify(SRS));}catch(e){}
+  FC.flip=false; fRender(); }
+function fEnd(){
+  frame({color:'#a8561a',title:'🃏 Baralho concluído!',
+    body:'<div class="row2" style="flex:1 1 0;min-height:0"><div class="av" style="flex:0 0 36%">'+catSVG()+'</div><div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0"><div class="say" style="font-size:clamp(15px,2.6dvh,22px)"><b class="w">Sessão fechada</b>Cravou os <b>6</b> cartões'+(FC.miss?' (com '+FC.miss+' volta'+(FC.miss>1?'s':'')+' pro fim da fila)':' de primeira! 😼')+'.<br>As próximas revisões ficam salvas neste aparelho.</div></div></div>',
+    foot:'<button id="xa">↺ Revisar de novo</button><button class="go" id="xg">'+goLbl()+'</button>'});
+  xp(15,'cards-done','baralho'); bind('#xa',openCards); bind('#xg',close);
+}
+/* ---------- 🎬 VÍDEOS (trechos cortados) ---------- */
+var VIDS=X3.videos, VSEL=-1;
+function openVid(){ VSEL=-1; vRender(true); }
+function vRender(first){
+  var v=VSEL>=0?VIDS[VSEL]:null;
+  var list='<div class="vlist">'+VIDS.map(function(x,k){return '<button data-k="'+k+'" class="'+(k===VSEL?'sel':'')+'">'+x.label+'<small>'+x.channel+' · '+x.dur+'</small></button>';}).join('')+'</div>';
+  var box=v?'<div class="vbox"><div class="ar"><iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?start='+v.start+'&end='+v.end+'&autoplay=1&rel=0&playsinline=1&modestbranding=1&cc_load_policy=1&hl=pt-BR&cc_lang_pref=pt" title="'+v.title.replace(/"/g,'')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>'+
+     '<div class="vmeta"><b>'+v.title+'</b> — '+v.channel+' · trecho '+v.ts+' · '+v.note+' · <a href="https://youtu.be/'+v.id+'?t='+v.start+'" target="_blank" rel="noopener">abrir no YouTube ↗</a></div>'
+   :'<div class="row2" style="flex:1 1 0;min-height:0"><div class="av" style="flex:0 0 30%">'+catSVG()+'</div><div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0"><div class="say"><b class="w">Gatinho curador <span class="xw"><i></i><i></i><i></i><i></i></span></b>'+VIDS.length+' professores reais explicando o <b>mesmo conceito</b> de ângulos diferentes. Cada trecho tem <b>40 s a 1 min 30</b> e já começa e para no segundo certo. Toque num ângulo ⬆</div></div></div>';
+  frame({color:'#b3263a',title:'🎬 YouTube · trechos cortados',body:list+box,
+    foot:'<button class="ic" id="xr">'+(v?'↺':'🔁')+'</button><button class="go" id="xg">'+goLbl()+'</button>'});
+  OV.querySelectorAll('.vlist button').forEach(function(x){x.onclick=function(){ stopX(); VSEL=+x.getAttribute('data-k'); xp(8,'vid-'+VSEL,'ângulo '+(VSEL+1)); vRender(); };});
+  bind('#xr',function(){ if(v) vRender(); else playX('gvid'); }); bind('#xg',close);
+  if(first) playX('gvid');
+}
+/* ---------- 🎤 FRENTE A FRENTE COM O GUYTON ---------- */
+var GQ=[
+ {au:'y1',ctx:'Na banca, um colega diz: “meio interno é o corpo inteiro”. Como você corrige?',o:['Meio interno é o LIC, o citoplasma das células.','Meio interno é o LEC (plasma + líquido intersticial): o ambiente onde as células vivem.','Ele está certo: meio interno é sinônimo de corpo humano.'],c:1,w:'Claude Bernard: as células vivem banhadas pelo LEC. Corpo é o prédio; LEC é o corredor; célula é o morador.'},
+ {au:'y2',ctx:'Um avaliador provoca: “Homeostase significa que os valores do corpo ficam totalmente fixos?”',o:['Sim: constantes e imóveis o tempo todo.','Só vale pra temperatura corporal.','Não: é equilíbrio dinâmico — os valores oscilam numa faixa e são corrigidos o tempo todo.'],c:2,w:'Homoios = PARECIDO, não igual. Glicemia sobe depois do almoço e a insulina traz de volta. Briga ↔ pazes.'},
+ {au:'y3',ctx:'Pergunta de congresso: paciente com vômito e diarreia há 2 dias, desidratado, com Na⁺ e K⁺ alterados. Como o Cap. 1 explica?',o:['Perdeu água e íons; o meio interno (LEC) saiu da faixa normal → distúrbio da homeostase = doença.','É só falta de força de vontade do paciente.','O LIC e o LEC não têm relação nenhuma entre si.'],c:0,w:'Doença = distúrbio da homeostase. Se o corpo não compensar (sede, rins, hormônios), piora — e grave pode matar.'}];
+var GY=null;
+function openGuyton(){ GY={i:-1,st:'intro',ok:0,pick:null};
+  frame({color:'#8a6a12',title:'🎤 Frente a Frente com o Guyton',
+    body:'<div class="row2" style="flex:1 1 0;min-height:0"><div class="av" style="flex:0 0 36%">'+guytonSVG()+'</div><div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0"><div class="say"><b class="w">Arthur C. Guyton (1919–2003) <span class="xw"><i></i><i></i><i></i><i></i></span></b>“Olá. Eu escrevi esse livro que tira o seu sono. Senta aqui. <b>Três perguntas, como numa banca.</b> Se você me convencer, o Capítulo 1 é seu.”</div><div class="colaz">🎓 Defesa oral · 3 perguntas · selo de domínio</div></div></div>',
+    foot:'<button class="ic" id="xr">🔁</button><button class="go" id="xg">Encarar o Guyton ▶</button>'});
+  bind('#xr',function(){playX('y0');}); bind('#xg',function(){GY.i=0;GY.st='ctx';gyRender();}); playX('y0');
+}
+function gyRender(){ var q=GQ[GY.i], st=GY.st;
+  var head='<div class="ghud"><span>Pergunta '+(GY.i+1)+'/3</span><span>✅ '+GY.ok+'</span></div>';
+  if(st==='ctx'){
+    frame({color:'#8a6a12',title:'🎤 Guyton · pergunta '+(GY.i+1),
+      body:head+'<div class="row2" style="flex:1 1 0;min-height:0"><div class="av" style="flex:0 0 34%">'+guytonSVG()+'</div><div style="flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0"><div class="say" style="font-size:clamp(15px,2.6dvh,22px)"><b class="w">Guyton pergunta <span class="xw"><i></i><i></i><i></i><i></i></span></b>'+q.ctx+'</div></div></div>',
+      foot:'<button class="ic" id="xr">🔁</button><button class="go" id="xg">Ver alternativas ▶</button>'});
+    bind('#xr',function(){playX(q.au);}); bind('#xg',function(){GY.st='q';GY.pick=null;stopX();gyRender();}); playX(q.au); return;
+  }
+  var p=GY.pick;
+  frame({color:'#8a6a12',title:'🎤 Guyton · pergunta '+(GY.i+1),
+    body:head+'<div class="say" style="font-size:clamp(13px,2.1dvh,17px)"><b class="w">Guyton</b>'+q.ctx+'</div><div class="gyq">'+q.o.map(function(t,k){var c=''; if(p!==null){ if(k===q.c) c='ok'; else if(k===p) c='bad'; } return '<button class="'+c+'" data-k="'+k+'" '+(p!==null?'disabled':'')+'>'+String.fromCharCode(65+k)+') '+t+'</button>';}).join('')+'</div>'+
+      (p!==null?'<div class="gres '+(p===q.c?'ok':'bad')+'"><b>'+(p===q.c?'✅ Convenceu a banca!':'❌ Não convenceu.')+'</b> '+q.w+' <span class="xw"><i></i><i></i><i></i><i></i></span></div>':''),
+    foot:p!==null?'<button class="go" id="xg">'+(GY.i<2?'Próxima pergunta ▶':'Receber o veredito 🏅')+'</button>':'<button id="xs">Desistir (por enquanto)</button>'});
+  OV.querySelectorAll('.gyq button').forEach(function(x){x.onclick=function(){ if(GY.pick!==null) return; GY.pick=+x.getAttribute('data-k'); var ok=GY.pick===q.c; if(ok){GY.ok++; xp(20,null,'banca');} playX(ok?'yok':'ybad'); gyRender(); };});
+  bind('#xg',function(){ if(GY.i<2){GY.i++;GY.st='ctx';gyRender();} else gyEnd(); }); bind('#xs',close);
+}
+function gyEnd(){ var full=GY.ok===3;
+  var seal='<svg class="seal" viewBox="0 0 120 120" style="height:100%;width:auto"><g><circle cx="60" cy="60" r="54" fill="'+(full?'#ffd23f':'#cfd8dc')+'" stroke="'+(full?'#c99a00':'#8a9aa4')+'" stroke-width="6"/><circle cx="60" cy="60" r="42" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/><text x="60" y="48" font-size="11" font-weight="900" text-anchor="middle" fill="#5a4300">DOMÍNIO</text><text x="60" y="68" font-size="17" font-weight="900" text-anchor="middle" fill="#5a4300">CENA 1</text><text x="60" y="84" font-size="9.5" font-weight="800" text-anchor="middle" fill="#5a4300">HOMEOSTASE</text><text x="60" y="100" font-size="12" text-anchor="middle">'+(full?'⭐⭐⭐':'⭐'.repeat(Math.max(1,GY.ok)))+'</text></g></svg>';
+  frame({color:'#8a6a12',title:full?'🏅 Selo de Domínio da Cena 1!':'🏅 Veredito do Guyton',
+    body:'<div class="row2" style="flex:1 1 0;min-height:0;justify-content:center"><div class="av" style="flex:0 0 auto;height:100%">'+seal+'</div></div><div class="say"><b class="w">Guyton <span class="xw"><i></i><i></i><i></i><i></i></span></b>Você acertou <b>'+GY.ok+'/3</b>. '+(full?'Você defenderia o Capítulo 1 em qualquer banca. Agora vá dormir: sono também é homeostase. 😴':'Quase lá! Revise os flashcards e volte pra pegar as 3 estrelas.')+'</div>',
+    foot:'<button id="xa">↺ Tentar de novo</button><button class="go" id="xg">Fechar ✔</button>'});
+  if(full){ xp(50,'seal','SELO DE DOMÍNIO'); playX('yend'); } else playX('ybad');
+  bind('#xa',openGuyton); bind('#xg',close);
+}
+/* ---------- PARADAS AUTOMÁTICAS DENTRO DA AULA ---------- */
+var STOPS={b07:[['tm','paris']],b09:[['cat','g1']],b17:[['cat','g2'],['game']],b18:[['tm','harvard']],b19:[['cat','g3']],b20:[['cat','g4'],['vid']],b23:[['cards']],b25:[['cat','g5']]};
+var DONE={};
+window.__V3STOP=function(id,cont){ var s=STOPS[id]; if(!s||DONE[id]) return false; DONE[id]=1;
+  var q=s.slice(); (function run(){ var x=q.shift(); if(!x) return cont(); open(x[0],x[1],run); })(); return true; };
+window.__V3RESET=function(){DONE={};};
+window.__V3=function(){return {open:open,close:close,cur:function(){return CUR;},XP:function(){return XP;}};};
+/* ---------- BARRA DE FERRAMENTAS ---------- */
+document.querySelectorAll('.tools button').forEach(function(b){ b.onclick=function(){ G.unlockAudio(); var t=b.getAttribute('data-t'); open(t,t==='tm'?'paris':undefined,null); }; });
+$('#bGuyton').onclick=function(){ $('#ovEnd').classList.remove('on'); open('gy',null,function(){ $('#ovEnd').classList.add('on'); G.refreshEnd(); }); };
+renderXP();
+})();
+
 </script>
 </body>
 </html>
